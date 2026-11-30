@@ -1,0 +1,20 @@
+<resources>
+    <color name="launcher_background">#332455</color>
+    <string name="app_name">Watch Alerts</string>
+    <string name="pairing_qr_description">Scan to open the pairing page</string>
+    <string name="pairing_address">Open on the sending device\n%1$s</string>
+    <string name="socket_address">WebSocket address\n%1$s</string>
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="notification_settings">Notification settings</string>
+    <string name="test_alert_sent">Test alert sent\nCheck your watch’s notifications.</string>
+    <string name="test_alert_blocked">Test alert blocked\nCheck notification settings.</string>
+    <string name="dismiss_alert">Dismiss</string>
+    <style name="Theme.WebhookWatch" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#17132D</item>
+        <item name="android:colorAccent">#C9BEFF</item>
+        <item name="android:statusBarColor">#17132D</item>
+        <item name="android:navigationBarColor">#17132D</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
