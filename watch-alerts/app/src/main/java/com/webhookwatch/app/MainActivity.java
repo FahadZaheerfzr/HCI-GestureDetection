@@ -503,7 +503,7 @@ public final class MainActivity extends Activity {
 
     private void buildAlert() {
         var mark = new ImageView(this);
-        mark.setImageResource(R.drawable.ic_webhook);
+        mark.setImageResource(R.drawable.watch_alerts_mark);
         mark.setBackground(round(PLUM, 19));
         mark.setScaleType(ImageView.ScaleType.FIT_CENTER);
         mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

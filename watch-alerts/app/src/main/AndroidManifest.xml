@@ -16,7 +16,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="false"
-        android:icon="@drawable/ic_webhook"
+        android:icon="@mipmap/ic_watch_alerts"
         android:label="@string/app_name"
         android:theme="@style/Theme.WebhookWatch">
         <meta-data
