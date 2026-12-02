@@ -357,22 +357,10 @@ public final class MainActivity extends Activity {
         content.addView(status, statusLayout);
 
         if (serverConfigured) {
-            var settings = button("Settings", true, () -> show(Page.SETTINGS));
+            add(button("Settings", true, () -> show(Page.SETTINGS)), 7);
             homeAction = button("Disconnect", false, this::stopListener);
             styleButton(homeAction, PLUM, PEACH);
-            var screen = getResources().getConfiguration();
-            if (screen.screenWidthDp >= 210 && screen.fontScale <= 1.12f) {
-                var actions = new LinearLayout(this);
-                actions.setGravity(Gravity.CENTER);
-                actions.addView(settings, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-                var disconnectLayout = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
-                disconnectLayout.setMarginStart(dp(6));
-                actions.addView(homeAction, disconnectLayout);
-                add(actions, 7);
-            } else {
-                add(settings, 7);
-                add(homeAction, 5);
-            }
+            add(homeAction, 5);
         } else {
             homeAction = button("", true, () -> {
                 if (pairing.hasDevice()) {
