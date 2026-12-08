@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Researcher access</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; color: #242733; background: #f5f6fa; margin: 0; padding: 3rem 1rem; }
+    main { max-width: 32rem; margin: auto; padding: 2rem; background: #fff; border-radius: 12px; }
+    h1 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Researcher access</h1>
+    <p id="status" role="status">Open your private researcher link to access the controls and logs.</p>
+    <a href="/">Back to the campus map</a>
+  </main>
+  <script>
+    const token = location.hash.slice(1);
+    if (token) {
+      history.replaceState(null, '', location.pathname);
+      const status = document.getElementById('status');
+      status.textContent = 'Opening researcher controls…';
+      fetch('/api/researcher/access', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      }).then((response) => {
+        if (response.ok) location.replace('/control.html');
+        else status.textContent = response.status === 401
+          ? 'This link is invalid. Open the latest private researcher link.'
+          : 'Researcher access is temporarily unavailable. Try opening the link again.';
+      }).catch(() => {
+        status.textContent = 'Could not open researcher controls. Try opening the link again.';
+      });
+    }
+  </script>
+</body>
+</html>

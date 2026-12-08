@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Experiment Controls</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; background: #f4f5f7; color: #172936; margin: 0; }
+    main { max-width: 700px; padding: 28px 16px; margin: auto; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; margin-top: 0; }
+    section { padding: 22px; background: white; border-radius: 12px; margin: 16px 0; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-top: 10px; }
+    input, select, textarea { box-sizing: border-box; display: block; width: 100%; padding: 9px; margin: 4px 0 12px; border: 1px solid #aebac1; border-radius: 6px; font: inherit; }
+    textarea { min-height: 100px; resize: vertical; }
+    button { padding: 9px 14px; border: 1px solid #24547a; border-radius: 6px; background: #24547a; color: white; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    #end, #copy-link { background: white; color: #24547a; }
+    #message { min-height: 1.4em; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    #run-state { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Experiment controls</h1>
+    <a href="/log.html">View and export event logs</a>
+    <p class="row"><button id="test-pc-sound" type="button">Test PC sound</button> <span id="pc-sound-status" role="status"></span></p>
+
+    <section>
+      <h2>New experiment</h2>
+      <form id="create">
+        <label for="participant">Participant ID</label>
+        <input id="participant" maxlength="100" placeholder="P01" required>
+        <label for="condition">Error condition</label>
+        <select id="condition" required>
+          <option value="none">1 · No message</option>
+          <option value="public">2 · Public screen</option>
+          <option value="smartwatch">3 · Smartwatch</option>
+        </select>
+        <label for="journey">Journey template</label>
+        <select id="journey" required>
+          <option value="" disabled selected>Choose a journey</option>
+          <option value="custom">Custom instructions</option>
+        </select>
+        <a id="preview-link" target="_blank" rel="noopener" hidden>Preview this journey with mouse controls</a>
+        <div id="journey-settings" hidden>
+          <p>These eight tasks advance after successful map actions. Four planned errors require retries, with two errors on one task.</p>
+          <label for="journey-seconds">Gesture interruption per error (seconds)</label>
+          <input id="journey-seconds" type="number" min="0.5" max="240" step="0.5" value="5" required disabled>
+        </div>
+        <label for="scenario">Scenario instructions</label>
+        <textarea id="scenario" maxlength="2000" required></textarea>
+        <button id="create-button">Create experiment</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Active experiments</h2>
+      <label for="sessions">Experiment</label>
+      <select id="sessions"><option value="">No active experiments</option></select>
+      <div id="active" hidden>
+        <div class="row">
+          <a id="participant-link" target="_blank" rel="noopener noreferrer">Open participant map</a>
+          <button type="button" id="copy-link">Copy participant link</button>
+        </div>
+        <p id="run-state"></p>
+        <p id="journey-progress" hidden></p>
+        <form id="cue" hidden>
+          <label for="seconds">Gesture interruption in seconds</label>
+          <input id="seconds" type="number" min="0.5" max="240" step="0.5" value="5" required>
+          <button id="trigger">Trigger error</button>
+        </form>
+        <div class="row">
+          <button type="button" id="end">End experiment</button>
+        </div>
+      </div>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { formatJourney, loadJourneys } from '/journeys.js';
+    import { createPcCue } from '/pc-cue.js';
+
+    const $ = (id) => document.getElementById(id);
+    const conditions = { none: 'No message', public: 'Public screen', smartwatch: 'Smartwatch' };
+    let sessions = [];
+    let requestPending = false;
+    let loading;
+    const pcCue = createPcCue();
+    $('test-pc-sound').onclick = async () => {
+      const status = $('pc-sound-status');
+      status.textContent = '';
+      try {
+        await pcCue.play();
+        status.textContent = 'Listen for the short tone on this computer.';
+      } catch {
+        status.textContent = 'Could not play the tone. Check browser audio and try again.';
+      }
+    };
+
+    loadJourneys().then((journeys) => {
+      const picker = $('journey');
+      const custom = picker.options[1];
+      for (const { title, id } of journeys) picker.add(new Option(title, id), custom);
+      picker.onchange = () => {
+        const journey = journeys.find(({ id }) => id === picker.value);
+        $('preview-link').hidden = !journey;
+        $('journey-settings').hidden = !journey;
+        $('journey-seconds').disabled = !journey;
+        if (!journey) return;
+        $('scenario').value = formatJourney(journey);
+        $('preview-link').href = '/?journey=' + journey.id;
+      };
+    }).catch((error) => { $('message').textContent = error.message; });
+
+    async function request(url, data) {
+      const response = await fetch(url, data && {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not complete the request.');
+      return result;
+    }
+
+    function renderSelected() {
+      const session = sessions.find((item) => item.id === $('sessions').value);
+      $('active').hidden = !session;
+      if (!session) return;
+      $('participant-link').href = '/#experiment=' + session.id;
+      const { journey } = session;
+      $('cue').hidden = Boolean(journey);
+      $('journey-progress').hidden = !journey;
+      if (journey) {
+        const progress = !journey.started ? 'Waiting for the participant to open their link'
+          : journey.step > journey.total ? 'Journey complete' : `Task ${journey.step} of ${journey.total}`;
+        $('journey-progress').textContent = `${progress} · ${journey.errors} of ${journey.errorTotal} errors triggered`;
+      }
+      const activeCue = session.cue && (!session.cue.finished || session.cue.delivery === 'pending');
+      $('trigger').disabled = requestPending || !session.ready || Boolean(activeCue);
+      $('end').disabled = requestPending || Boolean(activeCue);
+      $('run-state').hidden = Boolean(journey && !journey.started);
+      $('run-state').textContent = session.cue?.delivery === 'pending' ? 'Waiting for watch delivery'
+        : activeCue ? 'Gesture interruption running'
+          : session.cue?.delivery === 'failed' ? 'Watch delivery failed. Check the event log.'
+            : session.cue?.delivery === 'posted' ? 'Watch confirmed the alert'
+              : session.ready ? 'Participant camera ready' : 'Waiting for the participant to start the camera';
+    }
+
+    function refresh(selected, force = false) {
+      if (loading) return selected || force ? loading.then(() => refresh(selected)) : loading;
+      loading = loadSessions(selected).finally(() => { loading = null; });
+      return loading;
+    }
+
+    async function loadSessions(selected) {
+      try {
+        const { sessions: all } = await request('/api/logs');
+        const id = selected || $('sessions').value;
+        sessions = all.filter((study) => study.condition && !study.end).reverse();
+        $('sessions').replaceChildren(...(sessions.length
+          ? sessions.map((study) => new Option([study.participant, study.journey?.title, conditions[study.condition]].filter(Boolean).join(' · '), study.id))
+          : [new Option('No active experiments', '')]));
+        if (sessions.some((study) => study.id === id)) $('sessions').value = id;
+        renderSelected();
+      } catch (error) {
+        $('message').textContent = error.message;
+      }
+    }
+
+    async function change(url, data, onDone) {
+      if (requestPending) return;
+      requestPending = true;
+      $('create-button').disabled = true;
+      $('message').textContent = '';
+      renderSelected();
+      try {
+        await onDone(await request(url, data));
+      } catch (error) {
+        $('message').textContent = error.message;
+      } finally {
+        requestPending = false;
+        $('create-button').disabled = false;
+        renderSelected();
+      }
+    }
+
+    $('create').onsubmit = (event) => {
+      event.preventDefault();
+      change('/api/logs/start', {
+        participant: $('participant').value, condition: $('condition').value, scenario: $('scenario').value,
+        journeyId: $('journey').value, seconds: Number($('journey-seconds').value),
+      }, async (study) => {
+        $('participant').value = '';
+        await refresh(study.id);
+        $('message').textContent = 'Experiment created. Open the participant map on the study display.';
+      });
+    };
+    $('sessions').onchange = renderSelected;
+    $('cue').onsubmit = (event) => {
+      event.preventDefault();
+      change('/api/error', { session: $('sessions').value, seconds: Number($('seconds').value) }, async () => {
+        await refresh(null, true);
+        $('message').textContent = 'Error triggered.';
+      });
+    };
+    $('end').onclick = () => change('/api/logs/stop', { session: $('sessions').value }, async () => {
+      await refresh(null, true);
+      $('message').textContent = 'Experiment ended. The log is ready to export.';
+    });
+    $('copy-link').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($('participant-link').href);
+        $('message').textContent = 'Participant link copied.';
+      } catch {
+        $('message').textContent = 'Use the participant map link to open or copy it.';
+      }
+    };
+    refresh();
+    setInterval(() => { if (!requestPending && !document.hidden) refresh(); }, 2000);
+  </script>
+</body>
+</html>

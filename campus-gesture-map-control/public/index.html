@@ -5,16 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>Campus Map</title>
-  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="/map.css">
 </head>
 <body>
   <header id="topbar">
     <div id="title">Campus Map</div>
+    <select id="preview-journey" aria-label="Choose a journey to preview" hidden></select>
     <div id="status">Camera off</div>
+    <button id="scenario-button" hidden>Scenario</button>
   </header>
 
-  <main id="viewport"><div id="map-layer"></div></main>
+  <main id="viewport"><div id="map-layer" data-zoom="campus"></div></main>
   <div id="cursor" hidden></div>
+
+  <div id="map-zoom" aria-label="Map zoom">
+    <span id="zoom-label">Campus overview</span>
+    <button id="preview-zoom-out" type="button" aria-label="Zoom out" hidden>−</button>
+    <button id="preview-zoom-in" type="button" aria-label="Zoom in" hidden>+</button>
+  </div>
+
+  <aside id="journey-panel" aria-labelledby="journey-title" hidden>
+    <h2 id="journey-title"></h2>
+    <div aria-live="polite">
+      <p id="journey-count"></p>
+      <p id="journey-step"></p>
+    </div>
+    <div class="journey-actions">
+      <button id="journey-back" type="button">Back</button>
+      <button id="journey-next" type="button">Next step</button>
+      <button id="journey-all" type="button">All steps</button>
+    </div>
+    <p id="journey-status" role="status"></p>
+  </aside>
 
   <aside id="info-card" hidden>
     <button id="info-close" aria-label="Close">✕</button>
@@ -43,10 +65,23 @@
     <div class="box">
       <h1>Campus Map</h1>
       <p>This map follows your hand using the webcam. The camera image is not shown or saved.</p>
-      <button id="start-btn">Start</button>
-      <p id="start-error" class="error"></p>
+      <p id="study-scenario" class="scenario-text" hidden></p>
+      <button id="start-btn">Start camera</button>
+      <p id="start-error" class="error" role="status"></p>
     </div>
   </div>
+
+  <dialog id="scenario-dialog" aria-labelledby="scenario-heading">
+    <h2 id="scenario-heading">Scenario</h2>
+    <p id="scenario-text" class="scenario-text"></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="complete-dialog" aria-labelledby="complete-heading">
+    <h2 id="complete-heading">Experiment complete</h2>
+    <p>You’ve completed all the tasks. Thank you.</p>
+    <form method="dialog"><button autofocus>Done</button></form>
+  </dialog>
 
   <div id="pause-screen" class="overlay" hidden>
     <div class="box">
@@ -62,12 +97,13 @@
       <h2>Error</h2>
       <p id="error-message"></p>
       <button id="error-ok">OK</button>
+      <button id="error-sound" type="button" hidden>Play alert sound</button>
       <p class="hint">or hold 🖐️ open hand</p>
       <div class="progress"><div id="palm-progress"></div></div>
     </div>
   </div>
 
-  <script src="hands.js"></script>
-  <script type="module" src="map.js"></script>
+  <script src="/hands.js"></script>
+  <script type="module" src="/map.js"></script>
 </body>
 </html>

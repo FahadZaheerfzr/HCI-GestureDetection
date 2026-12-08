@@ -1,0 +1,25 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "regions": ["fra1"],
+  "functions": {
+    "api/campus.mjs": { "includeFiles": "researcher/**", "maxDuration": 300 },
+    "api/watch.mjs": { "maxDuration": 300 }
+  },
+  "redirects": [
+    { "source": "/with-watch", "destination": "/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/control.html", "destination": "/api/campus?route=/control.html" },
+    { "source": "/log.html", "destination": "/api/campus?route=/log.html" },
+    { "source": "/events", "destination": "/api/campus?route=/events" },
+    { "source": "/api/experiment", "destination": "/api/campus?route=/api/experiment" },
+    { "source": "/api/error", "destination": "/api/campus?route=/api/error" },
+    { "source": "/api/researcher/access", "destination": "/api/campus?route=/api/researcher/access" },
+    { "source": "/api/log", "destination": "/api/campus?route=/api/log" },
+    { "source": "/api/journey-action", "destination": "/api/campus?route=/api/journey-action" },
+    { "source": "/api/journey-progress", "destination": "/api/campus?route=/api/journey-progress" },
+    { "source": "/api/logs", "destination": "/api/campus?route=/api/logs" },
+    { "source": "/api/logs/:path*", "destination": "/api/campus?route=/api/logs/:path*" }
+  ]
+}

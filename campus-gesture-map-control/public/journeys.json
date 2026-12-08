@@ -1,0 +1,730 @@
+[
+  {
+    "id": "library-study",
+    "title": "Plan a library study session",
+    "tasks": [
+      {
+        "text": "Pan until Central Library is near the center of the map.",
+        "event": "pan",
+        "target": "central-library"
+      },
+      {
+        "text": "Zoom in until the library cutaway appears.",
+        "event": "zoom in",
+        "target": "central-library",
+        "zoom": "close"
+      },
+      {
+        "text": "Open the Printer detail to check where printing is available.",
+        "event": "select",
+        "target": "library-printer"
+      },
+      {
+        "text": "Zoom out to Campus overview.",
+        "event": "zoom out",
+        "zoom": "campus"
+      },
+      {
+        "text": "Close the Printer card.",
+        "event": "close card",
+        "target": "library-printer"
+      },
+      {
+        "text": "Pan until the Library Café icon is near the center.",
+        "event": "pan",
+        "target": "library-cafe"
+      },
+      {
+        "text": "Pan south to the Sports Complex and center the Sports Centre (Gym).",
+        "event": "pan",
+        "target": "sports-centre-gym"
+      },
+      {
+        "text": "Open the Sports Centre card to check what to bring for a study break.",
+        "event": "select",
+        "target": "sports-centre-gym"
+      }
+    ],
+    "fixedCueStep": 6,
+    "legacyScenarioFingerprint": "55c625523c9416273f763b529150e0c794a1bebe7d9eac866ea5857e011c13d8",
+    "previousScenarioFingerprint": "647b6b75c2f988464dfd4cd0fef9109f3c5c8dcf6a79e7ad488c0a77928a1faf"
+  },
+  {
+    "id": "student-id",
+    "title": "Get your student ID on arrival",
+    "tasks": [
+      {
+        "text": "Pan until Bus Stop 2 – Main Gate is near the center.",
+        "event": "pan",
+        "target": "bus-stop-2-main-gate"
+      },
+      {
+        "text": "Open the stop’s card to check the bus lines.",
+        "event": "select",
+        "target": "bus-stop-2-main-gate"
+      },
+      {
+        "text": "Zoom out to the campus overview.",
+        "event": "zoom out",
+        "zoom": "campus"
+      },
+      {
+        "text": "Pan until the Administration Office is near the center.",
+        "event": "pan",
+        "target": "administration-office"
+      },
+      {
+        "text": "Open the Administration Office card to check where to get a student ID.",
+        "event": "select",
+        "target": "administration-office"
+      },
+      {
+        "text": "Close the Administration Office card.",
+        "event": "close card",
+        "target": "administration-office"
+      },
+      {
+        "text": "Pan southwest to Residential Village and center the Residence Office.",
+        "event": "pan",
+        "target": "residence-office"
+      },
+      {
+        "text": "Open the Residence Office card to check where to collect room keys.",
+        "event": "select",
+        "target": "residence-office"
+      }
+    ],
+    "legacyScenarioFingerprint": "d1ca85ed43658c72d22831be3f08f4864022cb42b072b472db5d677f00f4ec53",
+    "previousScenarioFingerprint": "9ce4ee00bf80df86e711eb8d601392e9e8f8f3851b60b545915dee88222c95c5"
+  },
+  {
+    "id": "evening-lab",
+    "title": "Plan an evening in the computer lab",
+    "tasks": [
+      {
+        "text": "Pan until Building F – Computer Science is near the center.",
+        "event": "pan",
+        "target": "building-f-computer-science"
+      },
+      {
+        "text": "Zoom in on Building F until street details appear.",
+        "event": "zoom in",
+        "target": "building-f-computer-science",
+        "zoom": "street"
+      },
+      {
+        "text": "Open Building F’s card to check the project rooms and weekday hours.",
+        "event": "select",
+        "target": "building-f-computer-science"
+      },
+      {
+        "text": "Close the Building F card.",
+        "event": "close card",
+        "target": "building-f-computer-science"
+      },
+      {
+        "text": "Pan until Byte Café is near the center.",
+        "event": "pan",
+        "target": "byte-cafe"
+      },
+      {
+        "text": "Open the Byte Café card to check its weekday closing time.",
+        "event": "select",
+        "target": "byte-cafe"
+      },
+      {
+        "text": "Zoom out to Campus overview before leaving the Science Quarter.",
+        "event": "zoom out",
+        "zoom": "campus"
+      },
+      {
+        "text": "Pan south to Central Campus and open Central Library to compare weekday closing times.",
+        "event": "select",
+        "target": "central-library"
+      }
+    ],
+    "legacyScenarioFingerprint": "762854b150cd4620c90dc37a6137dce7bf2dd2a11bca00b477b9014668c790af",
+    "previousScenarioFingerprint": "54a6858645875eba0527ecded988bfb757602a7c97cad626cd9edece7ff3104d"
+  },
+  {
+    "id": "accessible-visit",
+    "title": "Help a visitor find accessibility information",
+    "tasks": [
+      {
+        "text": "Open the Visitor Centre card to check where to get a campus map.",
+        "event": "select",
+        "target": "visitor-centre"
+      },
+      {
+        "text": "Close the Visitor Centre card.",
+        "event": "close card",
+        "target": "visitor-centre"
+      },
+      {
+        "text": "Pan until Building A – Arts & Humanities is near the center.",
+        "event": "pan",
+        "target": "building-a-arts-humanities"
+      },
+      {
+        "text": "Zoom in on Building A until its entrance marker appears.",
+        "event": "zoom in",
+        "target": "building-a-arts-humanities",
+        "zoom": "street"
+      },
+      {
+        "text": "Open the Step-free entrance marker to check which side it’s on.",
+        "event": "select",
+        "target": "building-a-south-door"
+      },
+      {
+        "text": "Close the entrance card.",
+        "event": "close card",
+        "target": "building-a-south-door"
+      },
+      {
+        "text": "Pan until the Lecture Theatre Block is near the center.",
+        "event": "pan",
+        "target": "lecture-theatre-block"
+      },
+      {
+        "text": "Open the Lecture Theatre Block card to check whether there are hearing loops.",
+        "event": "select",
+        "target": "lecture-theatre-block"
+      }
+    ],
+    "legacyScenarioFingerprint": "21de9579864a760e05ce4e7a42d10cbb0771b574b540b3b5db83414259497f83"
+  },
+  {
+    "id": "sunday-lunch",
+    "title": "Find somewhere to eat on Sunday",
+    "tasks": [
+      {
+        "text": "Open the Main Cafeteria card to check Sunday hours.",
+        "event": "select",
+        "target": "main-cafeteria"
+      },
+      {
+        "text": "Close the Main Cafeteria card.",
+        "event": "close card",
+        "target": "main-cafeteria"
+      },
+      {
+        "text": "Zoom out to the campus overview.",
+        "event": "zoom out",
+        "zoom": "campus"
+      },
+      {
+        "text": "Pan until Dining Hall North in Residential Village is near the center.",
+        "event": "pan",
+        "target": "dining-hall-north"
+      },
+      {
+        "text": "Zoom in on Dining Hall North until street details appear.",
+        "event": "zoom in",
+        "target": "dining-hall-north",
+        "zoom": "street"
+      },
+      {
+        "text": "Open Dining Hall North’s card to check Sunday hours and the menu.",
+        "event": "select",
+        "target": "dining-hall-north"
+      },
+      {
+        "text": "Close the Dining Hall North card.",
+        "event": "close card",
+        "target": "dining-hall-north"
+      },
+      {
+        "text": "Zoom out to the campus overview.",
+        "event": "zoom out",
+        "zoom": "campus"
+      }
+    ],
+    "legacyScenarioFingerprint": "82986a89391a02a79ca70bfb138cb45a866078d9f87be61b2fe76d26f678f1c0"
+  },
+  {
+    "id": "arts-afternoon",
+    "title": "Put together an arts afternoon",
+    "tasks": [
+      {
+        "text": "Pan until the Art Gallery is near the center.",
+        "event": "pan",
+        "target": "art-gallery"
+      },
+      {
+        "text": "Open the Art Gallery card to check the entry cost.",
+        "event": "select",
+        "target": "art-gallery"
+      },
+      {
+        "text": "Close the Art Gallery card.",
+        "event": "close card",
+        "target": "art-gallery"
+      },
+      {
+        "text": "Pan until Campus Theatre is near the center.",
+        "event": "pan",
+        "target": "campus-theatre"
+      },
+      {
+        "text": "Open the Campus Theatre card to check where to buy student tickets.",
+        "event": "select",
+        "target": "campus-theatre"
+      },
+      {
+        "text": "Close the Campus Theatre card.",
+        "event": "close card",
+        "target": "campus-theatre"
+      },
+      {
+        "text": "Pan east to Central Campus and center the Great Hall.",
+        "event": "pan",
+        "target": "great-hall"
+      },
+      {
+        "text": "Open the Great Hall card to see what kinds of events it hosts.",
+        "event": "select",
+        "target": "great-hall"
+      }
+    ],
+    "legacyScenarioFingerprint": "d9b6cd909a4dfd138efe895f1bdb00e039b560c687232b28bfc30e1e6292cf39",
+    "previousScenarioFingerprint": "a921906b13842392068523a6044959d8f188ec8ea4d003a4e67c77e5ae47a8f3"
+  },
+  {
+    "id": "health-services",
+    "title": "Find three campus health services",
+    "tasks": [
+      {
+        "text": "Pan until the Health Centre is near the center.",
+        "event": "pan",
+        "target": "health-centre"
+      },
+      {
+        "text": "Zoom in on the Health Centre until street details appear.",
+        "event": "zoom in",
+        "target": "health-centre",
+        "zoom": "street"
+      },
+      {
+        "text": "Open the Health Centre card to check when walk-ins are available.",
+        "event": "select",
+        "target": "health-centre"
+      },
+      {
+        "text": "Close the Health Centre card.",
+        "event": "close card",
+        "target": "health-centre"
+      },
+      {
+        "text": "Open the Pharmacy card to check whether it fills prescriptions.",
+        "event": "select",
+        "target": "pharmacy"
+      },
+      {
+        "text": "Close the Pharmacy card.",
+        "event": "close card",
+        "target": "pharmacy"
+      },
+      {
+        "text": "Pan west to Central Campus and center Student Services.",
+        "event": "pan",
+        "target": "student-services"
+      },
+      {
+        "text": "Open the Student Services card to check where to ask about counselling.",
+        "event": "select",
+        "target": "student-services"
+      }
+    ],
+    "legacyScenarioFingerprint": "38d31445b3ddddb454475ba4b7c5edfd9aac2cf4112c2b53f28ad205cb76009b",
+    "previousScenarioFingerprint": "88b1b8333264f3be84db5392ac895b64607066f000cc46f3406fb16d59ce5f21"
+  },
+  {
+    "id": "residence-move-in",
+    "title": "Move into student residence",
+    "tasks": [
+      {
+        "text": "Pan until Oak Hall is near the center.",
+        "event": "pan",
+        "target": "oak-hall-student-dorm"
+      },
+      {
+        "text": "Open the Oak Hall card to check its reception hours and bike storage.",
+        "event": "select",
+        "target": "oak-hall-student-dorm"
+      },
+      {
+        "text": "Close the Oak Hall card.",
+        "event": "close card",
+        "target": "oak-hall-student-dorm"
+      },
+      {
+        "text": "Pan until the Residence Office is near the center.",
+        "event": "pan",
+        "target": "residence-office"
+      },
+      {
+        "text": "Open the Residence Office card to check where to get room keys.",
+        "event": "select",
+        "target": "residence-office"
+      },
+      {
+        "text": "Close the Residence Office card.",
+        "event": "close card",
+        "target": "residence-office"
+      },
+      {
+        "text": "Pan northeast to Central Campus and center the Campus Bookshop.",
+        "event": "pan",
+        "target": "campus-bookshop"
+      },
+      {
+        "text": "Open the Campus Bookshop card to check what supplies you can buy after moving in.",
+        "event": "select",
+        "target": "campus-bookshop"
+      }
+    ],
+    "legacyScenarioFingerprint": "8f42caf17ee2a3888ceda5f46d193dc3a95f531c287fb49ec77770e0bade312b",
+    "previousScenarioFingerprint": "1f12ad90a6d790fdc7098d5ac26790af83c4b4faf4565c76b238e76b6f940798"
+  },
+  {
+    "id": "swim-and-tennis",
+    "title": "Plan a swim and a tennis session",
+    "tasks": [
+      {
+        "text": "Pan until the Aquatics Centre is near the center.",
+        "event": "pan",
+        "target": "aquatics-centre-swimming-pool"
+      },
+      {
+        "text": "Zoom in on the Aquatics Centre until street details appear.",
+        "event": "zoom in",
+        "target": "aquatics-centre-swimming-pool",
+        "zoom": "street"
+      },
+      {
+        "text": "Open the Aquatics Centre card to check the pool length and swim cap rules.",
+        "event": "select",
+        "target": "aquatics-centre-swimming-pool"
+      },
+      {
+        "text": "Close the Aquatics Centre card.",
+        "event": "close card",
+        "target": "aquatics-centre-swimming-pool"
+      },
+      {
+        "text": "Pan until the Tennis Pavilion is near the center.",
+        "event": "pan",
+        "target": "tennis-pavilion"
+      },
+      {
+        "text": "Open the Tennis Pavilion card to check racket hire and floodlights.",
+        "event": "select",
+        "target": "tennis-pavilion"
+      },
+      {
+        "text": "Zoom out to Campus overview before leaving the Sports Complex.",
+        "event": "zoom out",
+        "zoom": "campus"
+      },
+      {
+        "text": "Pan north to Central Campus and open the Student Union card to check what’s in the games room.",
+        "event": "select",
+        "target": "student-union"
+      }
+    ],
+    "legacyScenarioFingerprint": "c27cb745756c70f5840f5fdf1879770d7000e941322d8d516304651bbedd8730",
+    "previousScenarioFingerprint": "9d86386b1f6aabb184bcc6e9a8ca9ed8bd4f830630d43f50080877533346b5e0"
+  },
+  {
+    "id": "lakeside-trip",
+    "title": "Plan a stop by the lake",
+    "tasks": [
+      {
+        "text": "Pan until the Boathouse is near the center.",
+        "event": "pan",
+        "target": "boathouse"
+      },
+      {
+        "text": "Zoom in on the Boathouse until its kayak illustration appears.",
+        "event": "zoom in",
+        "target": "boathouse",
+        "zoom": "close"
+      },
+      {
+        "text": "Open the Kayak hire detail to check what you can rent.",
+        "event": "select",
+        "target": "boathouse-kayak-hire"
+      },
+      {
+        "text": "Zoom out until the close-up details disappear.",
+        "event": "zoom out",
+        "zoom": "street"
+      },
+      {
+        "text": "Pan until Lakeside Café is near the center.",
+        "event": "pan",
+        "target": "lakeside-cafe"
+      },
+      {
+        "text": "Zoom in on Lakeside Café until the terrace illustration appears.",
+        "event": "zoom in",
+        "target": "lakeside-cafe",
+        "zoom": "close"
+      },
+      {
+        "text": "Open the Café terrace detail to check what overlooks the lake.",
+        "event": "select",
+        "target": "lakeside-cafe-terrace"
+      },
+      {
+        "text": "Zoom out, head north to Central Campus, and open the Visitor Centre card to check where to ask about campus tours.",
+        "event": "select",
+        "target": "visitor-centre"
+      }
+    ],
+    "legacyScenarioFingerprint": "4fc7a76c1b96f3bf77633d6ef8e0c1b909eea3c25b28884438f070b6823f43a6",
+    "previousScenarioFingerprint": "0740aaf49952398095a591d9a95f0a2d53c66ef162eb4c584008c22f02631ca0"
+  },
+  {
+    "id": "meteorite-and-stars",
+    "title": "Find a meteorite and a place to stargaze",
+    "tasks": [
+      {
+        "text": "Pan until Earth Sciences is near the center.",
+        "event": "pan",
+        "target": "earth-sciences"
+      },
+      {
+        "text": "Zoom in on Earth Sciences until street details appear.",
+        "event": "zoom in",
+        "target": "earth-sciences",
+        "zoom": "street"
+      },
+      {
+        "text": "Open the Earth Sciences card to check where the meteorite collection is.",
+        "event": "select",
+        "target": "earth-sciences"
+      },
+      {
+        "text": "Close the Earth Sciences card.",
+        "event": "close card",
+        "target": "earth-sciences"
+      },
+      {
+        "text": "Pan until the Observatory is near the center.",
+        "event": "pan",
+        "target": "observatory"
+      },
+      {
+        "text": "Open the Observatory card to check when stargazing takes place.",
+        "event": "select",
+        "target": "observatory"
+      },
+      {
+        "text": "Zoom out to Campus overview before leaving the Science Quarter.",
+        "event": "zoom out",
+        "zoom": "campus"
+      },
+      {
+        "text": "Pan south to Central Campus and open Central Library to check where to continue reading.",
+        "event": "select",
+        "target": "central-library"
+      }
+    ],
+    "legacyScenarioFingerprint": "a9447b9aed7e46f855dd02396a0c0a3c081828b8d71eed3fd11fb160adf728e7",
+    "previousScenarioFingerprint": "6d93752ead281761fa97f448d0b4511d1cd89acd033135f1d839ec5f611bc85b"
+  },
+  {
+    "id": "bus-and-tram",
+    "title": "Compare bus and tram options",
+    "tasks": [
+      {
+        "text": "Pan until the Bus Interchange is near the center.",
+        "event": "pan",
+        "target": "bus-interchange"
+      },
+      {
+        "text": "Open the Bus Interchange card to check whether line 4 serves it.",
+        "event": "select",
+        "target": "bus-interchange"
+      },
+      {
+        "text": "Zoom out to the campus overview.",
+        "event": "zoom out",
+        "zoom": "campus"
+      },
+      {
+        "text": "Pan until Bus Stop 3 – Science Way is near the center.",
+        "event": "pan",
+        "target": "bus-stop-3-science-way"
+      },
+      {
+        "text": "Open Bus Stop 3’s card to check which lines stop there.",
+        "event": "select",
+        "target": "bus-stop-3-science-way"
+      },
+      {
+        "text": "Close the bus stop card.",
+        "event": "close card",
+        "target": "bus-stop-3-science-way"
+      },
+      {
+        "text": "Pan until the Science Park tram stop is near the center.",
+        "event": "pan",
+        "target": "tram-science-park"
+      },
+      {
+        "text": "Open the tram stop’s card to check the travel time to the city centre.",
+        "event": "select",
+        "target": "tram-science-park"
+      }
+    ],
+    "legacyScenarioFingerprint": "4af3464cfb429404e83aa298483a11459ef9f9503db91570a126877a701f29dc"
+  },
+  {
+    "id": "career-fair",
+    "title": "Plan a career fair and a follow-up pitch",
+    "tasks": [
+      {
+        "text": "Pan until the Conference Centre is near the center.",
+        "event": "pan",
+        "target": "conference-centre"
+      },
+      {
+        "text": "Zoom in on the Conference Centre until street details appear.",
+        "event": "zoom in",
+        "target": "conference-centre",
+        "zoom": "street"
+      },
+      {
+        "text": "Open the Conference Centre card to check the main hall capacity.",
+        "event": "select",
+        "target": "conference-centre"
+      },
+      {
+        "text": "Close the Conference Centre card.",
+        "event": "close card",
+        "target": "conference-centre"
+      },
+      {
+        "text": "Pan until the Innovation Hub is near the center.",
+        "event": "pan",
+        "target": "innovation-hub"
+      },
+      {
+        "text": "Open the Innovation Hub card to check for a pitch room and mentoring.",
+        "event": "select",
+        "target": "innovation-hub"
+      },
+      {
+        "text": "Zoom out to Campus overview before leaving the Business Park.",
+        "event": "zoom out",
+        "zoom": "campus"
+      },
+      {
+        "text": "Pan southwest to Central Campus and open the Great Hall card to check which ceremonies it hosts.",
+        "event": "select",
+        "target": "great-hall"
+      }
+    ],
+    "legacyScenarioFingerprint": "bcefa9ab7cb3313e45a21c3dab6c0340635a5891fd9e4cf44bc8061c00183fe0",
+    "previousScenarioFingerprint": "19fca2a0c42502029a1dba7c20fb1c06fe03f5992cd0aefc0917cd0c53eca31b"
+  },
+  {
+    "id": "research-and-language",
+    "title": "Attend a research appointment, then practise a language",
+    "tasks": [
+      {
+        "text": "Pan until Building D – Psychology is near the center.",
+        "event": "pan",
+        "target": "building-d-psychology"
+      },
+      {
+        "text": "Zoom in on Building D until the participant entrance marker appears.",
+        "event": "zoom in",
+        "target": "building-d-psychology",
+        "zoom": "street"
+      },
+      {
+        "text": "Open the Participant entrance marker to check where to wait.",
+        "event": "select",
+        "target": "psychology-east-door"
+      },
+      {
+        "text": "Close the Participant entrance card.",
+        "event": "close card",
+        "target": "psychology-east-door"
+      },
+      {
+        "text": "Open the Building D card to check which floor has the experiment rooms.",
+        "event": "select",
+        "target": "building-d-psychology"
+      },
+      {
+        "text": "Close the Building D card.",
+        "event": "close card",
+        "target": "building-d-psychology"
+      },
+      {
+        "text": "Pan southeast to Central Campus and center Central Library.",
+        "event": "pan",
+        "target": "central-library"
+      },
+      {
+        "text": "Open the library card to check where to reserve a room for language practice.",
+        "event": "select",
+        "target": "central-library"
+      }
+    ],
+    "legacyScenarioFingerprint": "2691a41e4f977218ebef3f574da9d3f01157e80767da1c0314b438e1c2e4f5ef",
+    "previousScenarioFingerprint": "24f21a06652aced26b61df0818be375b5f8913dcc1bab1dfbcd6cfb9210e290f"
+  },
+  {
+    "id": "laptop-and-prototype",
+    "title": "Borrow a laptop and find help with a prototype",
+    "tasks": [
+      {
+        "text": "Pan until IT Services is near the center.",
+        "event": "pan",
+        "target": "it-services"
+      },
+      {
+        "text": "Open the IT Services card to check how long you can borrow a laptop.",
+        "event": "select",
+        "target": "it-services"
+      },
+      {
+        "text": "Close the IT Services card.",
+        "event": "close card",
+        "target": "it-services"
+      },
+      {
+        "text": "Pan until Engineering Workshops is near the center.",
+        "event": "pan",
+        "target": "engineering-workshops"
+      },
+      {
+        "text": "Open the Engineering Workshops card to check whether technicians can help with soldering.",
+        "event": "select",
+        "target": "engineering-workshops"
+      },
+      {
+        "text": "Close the Engineering Workshops card.",
+        "event": "close card",
+        "target": "engineering-workshops"
+      },
+      {
+        "text": "Pan until Building E – Engineering is near the center.",
+        "event": "pan",
+        "target": "building-e-engineering"
+      },
+      {
+        "text": "Open the Building E card to check what you need before using the makerspace.",
+        "event": "select",
+        "target": "building-e-engineering"
+      }
+    ],
+    "legacyScenarioFingerprint": "bbafba677202a35892595f2f1507f8d031815347b319788251ee730953995b66"
+  }
+]

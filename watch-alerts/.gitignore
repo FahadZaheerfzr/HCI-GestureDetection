@@ -6,3 +6,6 @@ local.properties
 .DS_Store
 /demo-server/node_modules/
 /demo-server/.watch-token
+/vercel-relay/node_modules/
+/vercel-relay/.vercel/
+/vercel-relay/.env*

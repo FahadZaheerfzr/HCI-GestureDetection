@@ -1,5 +1,10 @@
 // Campus map with MediaPipe hand gesture control.
 import { FilesetResolver, GestureRecognizer } from '/mediapipe/vision_bundle.mjs';
+import { connectExperiment } from '/experiment.js';
+import { drawDetails } from '/map-details.js';
+import { formatJourney, loadJourneys, parseJourney, showJourneyPanel } from '/journeys.js';
+import { matchesJourneyAction } from '/journey-action.mjs';
+import { createPcCue } from '/pc-cue.js';
 
 const MODEL_URL = '/models/gesture_recognizer.task'; // included, so no internet is needed
 
@@ -15,6 +20,8 @@ const SMOOTHING = 0.35;     // cursor smoothing (higher = faster, shakier)
 const CAMERA_MARGIN = 0.15; // the middle 70% of the camera image covers the whole screen
 
 const $ = (id) => document.getElementById(id);
+const studyId = new URLSearchParams(location.hash.slice(1)).get('experiment');
+const previewId = !studyId && new URLSearchParams(location.search).get('journey');
 const viewport = $('viewport');
 const layer = $('map-layer');
 const cursorEl = $('cursor');
@@ -26,7 +33,7 @@ const places = new Map(); // id -> building or icon
 const view = { scale: 1, x: 0, y: 0 };
 
 async function drawMap() {
-  campus = await (await fetch('campus.json')).json();
+  campus = await (await fetch('/campus.json')).json();
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('width', campus.width);
@@ -77,12 +84,20 @@ async function drawMap() {
     add(g, 'text', { x: p.x, y: p.y + 2 }, p.icon);
     if (['bus', 'tram', 'cafe'].includes(p.kind)) add(g, 'text', { class: 'poi-label', x: p.x, y: p.y + 44 }, p.name.replace(/ – .*| \(.*\)/, ''));
   }
+  drawDetails(svg, campus, add, places, (id) => selectPlace(id, 'keyboard'));
   layer.appendChild(svg);
   resetView();
+  highlightTaskTarget();
 }
 
 // ===================== Moving the map =====================
-function applyView() { layer.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`; }
+function applyView() {
+  layer.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+  const zoom = view.scale >= 1.15 ? 'close' : view.scale >= 0.70 ? 'street' : 'campus';
+  if (layer.dataset.zoom === zoom) return;
+  layer.dataset.zoom = zoom;
+  $('zoom-label').textContent = { campus: 'Campus overview', street: 'Streets and stops', close: 'Close-up details' }[zoom];
+}
 function resetView() {
   const r = viewport.getBoundingClientRect();
   view.scale = campus.start.scale;
@@ -100,6 +115,10 @@ function zoomAt(factor, screenX, screenY) {
   applyView();
 }
 function panBy(dx, dy) { view.x += dx; view.y += dy; applyView(); }
+function restoreView(previous) {
+  Object.assign(view, previous);
+  applyView();
+}
 
 // ===================== Selecting places =====================
 let hoverId = null;
@@ -117,26 +136,32 @@ function setHover(id) {
   if (id) placeEl(id)?.classList.add('hover');
 }
 function selectPlace(id, how) {
-  sendLog('select', `${places.get(id).name} (${how})`);
-  if (selectedId) placeEl(selectedId)?.classList.remove('selected');
-  selectedId = id;
-  placeEl(id)?.classList.add('selected');
-  showInfo(places.get(id));
+  if (!mapInputAllowed()) return;
+  const place = places.get(id);
+  applyMapAction('select', `${place.name} (${how})`, id, () => {
+    if (selectedId) placeEl(selectedId)?.classList.remove('selected');
+    selectedId = id;
+    placeEl(id)?.classList.add('selected');
+    showInfo(place);
+  });
 }
 function closeInfo() {
-  if ($('info-card').hidden) return false;
   $('info-card').hidden = true;
   if (selectedId) placeEl(selectedId)?.classList.remove('selected');
   selectedId = null;
+}
+function requestCloseInfo(how) {
+  if ($('info-card').hidden || !mapInputAllowed()) return false;
+  applyMapAction('close card', how, selectedId, closeInfo);
   return true;
 }
-$('info-close').onclick = () => { if (closeInfo()) sendLog('close card', 'close button'); };
+$('info-close').onclick = () => requestCloseInfo('close button');
 
 function showInfo(p) {
   const today = DAYS[new Date().getDay()];
   const todayRow = today === 'Saturday' ? 'Sat' : today === 'Sunday' ? 'Sun' : 'Mon–Fri';
   $('info-name').textContent = p.name;
-  $('info-sub').textContent = p.district ? `${p.district} · code ${p.code}` : { bus: 'Bus stop', tram: 'Tram station', cafe: 'Café' }[p.kind] || '';
+  $('info-sub').textContent = p.context || (p.district ? `${p.district} · code ${p.code}` : { bus: 'Bus stop', tram: 'Tram station', cafe: 'Café' }[p.kind] || '');
   const body = $('info-body');
   body.innerHTML = '';
   const add = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; body.appendChild(e); return e; };
@@ -162,92 +187,285 @@ function showInfo(p) {
 
 // ===================== Mouse (for testing without a camera) =====================
 let drag = null;
-viewport.onpointerdown = (e) => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+viewport.onpointerdown = (e) => {
+  if (!mapInputAllowed() || wheelStart || s.panStart || s.zoomStart) return;
+  drag = { x: e.clientX, y: e.clientY, moved: 0, start: { ...view } };
+};
 viewport.onpointermove = (e) => {
-  if (!drag) return;
+  if (!mapInputAllowed() || !drag) return;
   drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
   panBy(e.clientX - drag.x, e.clientY - drag.y);
   drag.x = e.clientX; drag.y = e.clientY;
 };
 viewport.onpointerup = (e) => {
-  if (drag && drag.moved < 6) { const id = placeAt(e.clientX, e.clientY); if (id) selectPlace(id, 'mouse'); }
+  if (!drag) return;
+  const { moved, start } = drag;
   drag = null;
+  if (!mapInputAllowed()) return;
+  if (moved < 6) {
+    const id = placeAt(e.clientX, e.clientY);
+    if (id) selectPlace(id, 'mouse');
+    else sendLog('click empty space', 'mouse');
+  } else {
+    applyMapAction('pan', 'mouse, moved ' + Math.round(moved) + ' px', undefined, undefined, start);
+  }
 };
-viewport.onwheel = (e) => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); };
+let wheelTimer;
+let wheelStart;
+viewport.onwheel = (e) => {
+  e.preventDefault();
+  if (!mapInputAllowed() || drag || s.panStart || s.zoomStart) return;
+  wheelStart ??= { ...view };
+  zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => {
+    const start = wheelStart;
+    wheelStart = null;
+    if (start && view.scale !== start.scale) applyMapAction(view.scale > start.scale ? 'zoom in' : 'zoom out', 'mouse wheel',
+      undefined, undefined, start);
+  }, 250);
+};
 
-// ===================== Errors from the control page =====================
+// ===================== Experiment display =====================
 let gesturesOn = true;
+let interruptionActive = false;
+let experimentEnded = false;
+let journeyState;
+let renderJourney;
+let practiceTasks;
+let practiceStep = 1;
 let errorShownAt = 0;
+let lastDisplayedCue;
+let blockedGesture;
+let blockedAt = -Infinity;
+let experiment;
+const pcCue = studyId ? createPcCue() : null;
+let completionPending = false;
+let actionPending = false;
+let needsGestureRelease = false;
 
-// Messages from the server (it reconnects by itself if the server restarts)
-new EventSource('/events').onmessage = (e) => {
-  const msg = JSON.parse(e.data);
-  if (msg.type === 'gestures_off') {
-    // The error: the camera stops recognising gestures until the server says otherwise.
+function updateExperiment(state) {
+  if (state.journey) journeyState = state.journey;
+  interruptionActive = state.type === 'gestures_off';
+  if (state.type === 'study_ended') {
+    experimentEnded = true;
     gesturesOn = false;
-    resetGestureState();
+    $('scenario-dialog').close();
+    cameraError('This experiment has ended.');
+    $('start-btn').disabled = true;
+    if (state.journey) renderJourney?.(journeyState);
+    showCompletion();
+    return;
   }
-  if (msg.type === 'gestures_on') {
-    gesturesOn = true;
-    if (msg.cue === 'public') showError(msg.message);
+  if (interruptionActive) {
+    if (gesturesOn) {
+      gesturesOn = false;
+      needsGestureRelease = true;
+      cancelMapMotion();
+      resetGestureState();
+    }
+    blockedGesture = null;
+  } else {
+    gesturesOn = !journeyState || journeyState.started;
   }
-};
+  if (state.message) showCueOnce(state);
+  if (state.journey) {
+    renderJourney?.(journeyState);
+    showOpeningTask();
+    highlightTaskTarget();
+  }
+  showCompletion();
+}
 
-// Sends an event to the log (only recorded while logging is started on the log page).
-function sendLog(event, detail = '', category = 'gesture') {
-  fetch('/api/log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category, event, detail }) }).catch(() => {});
+function showCueOnce({ id, message }) {
+  if (id === lastDisplayedCue) return;
+  lastDisplayedCue = id;
+  try {
+    const key = 'campus-cue:' + studyId;
+    if (sessionStorage.getItem(key) === id) return;
+    sessionStorage.setItem(key, id);
+  } catch {}
+  showError(message);
+}
+
+function describeAction(event, target) {
+  const goal = activeGoal();
+  if (!target && ['pan', 'zoom in', 'zoom out'].includes(event)) {
+    const landmark = goal?.target || (event === 'pan' && journeyState && !journeyState.automatic ? 'library-cafe' : undefined);
+    if (landmark && targetInView(landmark, event === 'pan' && Boolean(goal))) target = landmark;
+  }
+  return { target, zoom: layer.dataset.zoom };
+}
+
+function mapInputAllowed() {
+  return gesturesOn && !actionPending && $('error-screen').hidden;
+}
+
+function applyMapAction(event, detail, target, commit, startView) {
+  if (!mapInputAllowed()) {
+    if (startView) restoreView(startView);
+    return;
+  }
+  const action = describeAction(event, target);
+  if (!journeyState?.automatic || !matchesJourneyAction(activeGoal(), { event, ...action })) {
+    commit?.();
+    sendLog(event, detail, 'gesture', target);
+    return;
+  }
+  actionPending = true;
+  experiment.attemptAction({ ...action, step: journeyState.step, event, detail }, (accepted) => {
+    if (accepted) commit?.();
+    else if (startView) restoreView(startView);
+  }).catch((error) => console.error(error.message)).finally(() => { actionPending = false; });
+}
+
+function sendLog(event, detail = '', category = 'gesture', target) {
+  let action;
+  if (category === 'gesture') {
+    const described = describeAction(event, target);
+    if (journeyState?.started && journeyState.step <= journeyState.total) action = { step: journeyState.step, ...described };
+    if (practiceTasks && matchesJourneyAction(activeGoal(), { event, ...described })) {
+      practiceStep++;
+      renderJourney({ started: true, step: practiceStep });
+      highlightTaskTarget();
+    }
+  }
+  experiment?.log(event, detail, category, action);
 }
 
 function showError(message) {
+  if ($('scenario-dialog').open) $('scenario-dialog').close();
   $('error-message').textContent = message;
   $('error-screen').hidden = false;
+  $('error-sound').hidden = true;
   errorShownAt = performance.now();
   sendLog('public message shown', message, 'error');
+  playPublicCue();
+}
+
+async function playPublicCue() {
+  if (!pcCue) return;
+  const cue = lastDisplayedCue;
+  try {
+    await pcCue.play();
+    if (cue === lastDisplayedCue) $('error-sound').hidden = true;
+    sendLog('public sound playback started', '', 'diagnostic');
+  } catch (error) {
+    if (cue === lastDisplayedCue && !$('error-screen').hidden) $('error-sound').hidden = false;
+    sendLog('public sound blocked', error.name || 'Playback failed', 'diagnostic');
+  }
 }
 function closeError(how) {
   if ($('error-screen').hidden) return;
   $('error-screen').hidden = true;
   $('palm-progress').style.width = '0';
   sendLog('public message closed', `with ${how}, shown for ${((performance.now() - errorShownAt) / 1000).toFixed(1)} s`, 'error');
+  showCompletion();
 }
 $('error-ok').onclick = () => closeError('OK button');
+$('error-sound').onclick = playPublicCue;
+
+function showCompletion() {
+  if (!completionPending || interruptionActive || !$('error-screen').hidden) return;
+  completionPending = false;
+  if ($('scenario-dialog').open) $('scenario-dialog').close();
+  $('complete-dialog').showModal();
+}
 
 // ===================== Hand gestures (MediaPipe) =====================
 const video = $('camera');
 let recognizer;
+let startingCamera = false;
+let frame;
+
+function cameraError(message) {
+  cancelAnimationFrame(frame);
+  video.srcObject?.getTracks().forEach((track) => track.stop());
+  video.srcObject = null;
+  resetGestureState();
+  $('status').textContent = 'Camera off';
+  $('start-screen').hidden = false;
+  $('pause-screen').hidden = true;
+  $('error-screen').hidden = true;
+  s.paused = false;
+  s.bothUpSince = 0;
+  s.bothUpDone = false;
+  $('start-error').textContent = message;
+  $('start-btn').disabled = experimentEnded;
+  $('start-btn').textContent = 'Try again';
+}
 
 $('start-btn').onclick = async () => {
+  pcCue?.prime();
   $('start-btn').disabled = true;
   $('start-btn').textContent = 'Loading…';
+  $('start-error').textContent = '';
+  sendLog('camera start requested', '', 'study');
+  startingCamera = true;
   try {
+    recognizer?.close();
+    recognizer = undefined;
     const files = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
     const options = (delegate) => ({ baseOptions: { modelAssetPath: MODEL_URL, delegate }, runningMode: 'VIDEO', numHands: 2 });
     recognizer = await GestureRecognizer.createFromOptions(files, options('GPU'))
       .catch(() => GestureRecognizer.createFromOptions(files, options('CPU'))); // some PCs have no usable GPU
     video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
     await video.play();
+    if (experimentEnded) return cameraError('This experiment has ended.');
+    lastVideoTime = -1;
     $('start-screen').hidden = true;
     $('status').textContent = 'Camera on';
-    requestAnimationFrame(loop);
+    sendLog('camera started', '', 'study');
+    frame = requestAnimationFrame(loop);
   } catch (e) {
-    $('start-error').textContent = `Could not start the camera: ${e.message}`;
-    $('start-btn').disabled = false;
-    $('start-btn').textContent = 'Try again';
+    if (experimentEnded) return cameraError('This experiment has ended.');
+    sendLog('camera startup failed', e.message, 'diagnostic');
+    cameraError(`Could not start the camera: ${e.message}`);
+  } finally {
+    startingCamera = false;
   }
 };
 
 // Gesture state
-const s = { gesture: 'None', since: 0, cursor: null, pinching: false, panFrom: null, panDistance: 0, zoomFrom: null, zoomStartScale: 1, victoryDone: false,
+const s = { gesture: 'None', since: 0, cursor: null, pinching: false, panFrom: null, panStart: null, panDistance: 0, zoomFrom: null, zoomStart: null, victoryDone: false,
   paused: false, bothUpSince: 0, bothUpDone: false };
 let lastVideoTime = -1;
 
 function loop() {
   const now = performance.now();
-  if (gesturesOn && video.currentTime !== lastVideoTime) {
+  if (video.currentTime !== lastVideoTime) {
     lastVideoTime = video.currentTime;
-    handleHands(recognizer.recognizeForVideo(video, now), now);
+    try {
+      const result = recognizer.recognizeForVideo(video, now);
+      if (gesturesOn && !actionPending) handleHands(result, now);
+      else if (interruptionActive) logBlockedGesture(result, now);
+    } catch (error) {
+      console.error(error);
+      sendLog('gesture tracking stopped', error.message, 'diagnostic');
+      cameraError('Gesture tracking stopped. Start the camera again to continue.');
+      return;
+    }
   }
-  requestAnimationFrame(loop);
+  frame = requestAnimationFrame(loop);
+}
+
+function logBlockedGesture(result, now) {
+  const hand = result.landmarks?.[0];
+  const gesture = result.gestures?.[0]?.[0];
+  let attempt;
+  if (hand) {
+    if (gesture?.score > 0.55 && ['Closed_Fist', 'Victory', 'Open_Palm'].includes(gesture.categoryName)) {
+      attempt = gesture.categoryName;
+    } else if (isLShape(hand)) attempt = 'L shape';
+    else if (distance(hand[4], hand[8]) / distance(hand[0], hand[9]) < PINCH_START) attempt = 'pinch';
+  }
+  needsGestureRelease = Boolean(attempt && attempt !== 'Open_Palm');
+  if (attempt && attempt !== blockedGesture && now - blockedAt >= 250) {
+    sendLog('gesture attempt during interruption', attempt);
+    blockedAt = now;
+    blockedGesture = attempt;
+  }
+  if (!attempt) blockedGesture = null;
 }
 
 function handleHands(result, now) {
@@ -272,6 +490,7 @@ function handleHands(result, now) {
     s.bothUpDone = false;
     $('pause-progress').style.width = '0';
   }
+  if (!hands.length) needsGestureRelease = false;
   if (s.paused || bothUp || !hands.length) { resetGestureState(); return; }
 
   oneHand(hands[0], names[0], now);
@@ -293,17 +512,31 @@ function oneHand(hand, gesture, now) {
   cursorEl.style.top = `${s.cursor.y}px`;
 
   if (isLShape(hand)) gesture = 'L_Shape'; // our own gesture, MediaPipe has no "L"
-  if (gesture !== s.gesture) { s.gesture = gesture; s.since = now; s.victoryDone = false; }
+  if (gesture !== s.gesture) {
+    s.gesture = gesture;
+    s.since = now;
+    s.victoryDone = false;
+  }
   const heldFor = now - s.since;
 
   // Pinch = click (select a place or press a button)
   const pinch = distance(hand[4], hand[8]) / distance(hand[0], hand[9]);
-  if (!s.pinching && pinch < PINCH_START && gesture !== 'Closed_Fist') {
+  if (needsGestureRelease && pinch > PINCH_END && !['Closed_Fist', 'L_Shape', 'Victory'].includes(gesture)) {
+    needsGestureRelease = false;
+  }
+  if (gesture !== 'Closed_Fist') endPan();
+  if (gesture !== 'L_Shape') endZoom();
+  if (actionPending || drag || wheelStart) return;
+  if (!needsGestureRelease && !s.pinching && pinch < PINCH_START && gesture !== 'Closed_Fist') {
     s.pinching = true;
     const el = document.elementFromPoint(s.cursor.x, s.cursor.y);
     const button = el && el.closest && el.closest('button');
     if (button) { sendLog('pinch button', button.textContent.trim() || button.getAttribute('aria-label')); button.click(); }
-    else if ($('error-screen').hidden) { const id = placeAt(s.cursor.x, s.cursor.y); if (id) selectPlace(id, 'pinch'); }
+    else if ($('error-screen').hidden && el?.closest('#viewport')) {
+      const id = placeAt(s.cursor.x, s.cursor.y);
+      if (id) selectPlace(id, 'pinch');
+      else sendLog('pinch empty space');
+    }
   } else if (s.pinching && pinch > PINCH_END) s.pinching = false;
   cursorEl.classList.toggle('pinch', s.pinching);
 
@@ -315,6 +548,7 @@ function oneHand(hand, gesture, now) {
     return;
   }
 
+  if (needsGestureRelease || actionPending) return;
   setHover(placeAt(s.cursor.x, s.cursor.y));
 
   // Fist = grab and pan
@@ -324,25 +558,26 @@ function oneHand(hand, gesture, now) {
       const dx = (palm.x - s.panFrom.x) * 1.6, dy = (palm.y - s.panFrom.y) * 1.6;
       panBy(dx, dy);
       s.panDistance += Math.hypot(dx, dy);
+    } else {
+      s.panStart = { ...view };
     }
     s.panFrom = palm;
-  } else endPan();
+  }
   cursorEl.classList.toggle('fist', gesture === 'Closed_Fist');
 
   // L shape (thumb and index out) moved up = zoom in, moved down = zoom out
   if (gesture === 'L_Shape' && heldFor > HOLD_ZOOM_MS) {
-    if (s.zoomFrom === null) { s.zoomFrom = palm.y; s.zoomStartScale = view.scale; }
+    if (s.zoomFrom === null) { s.zoomFrom = palm.y; s.zoomStart = { ...view }; }
     const r = viewport.getBoundingClientRect();
     zoomAt(Math.exp((s.zoomFrom - palm.y) * ZOOM_SPEED), r.left + r.width / 2, r.top + r.height / 2);
     s.zoomFrom = palm.y;
-  } else endZoom();
+  }
   cursorEl.classList.toggle('zoom', gesture === 'L_Shape');
 
   // Victory = close the info card, or reset the view if no card is open
   if (gesture === 'Victory' && heldFor > HOLD_VICTORY_MS && !s.victoryDone) {
     s.victoryDone = true;
-    if (closeInfo()) sendLog('close card', 'victory sign');
-    else { resetView(); sendLog('reset view', 'victory sign'); }
+    if (!requestCloseInfo('victory sign')) { resetView(); sendLog('reset view', 'victory sign'); }
   }
 }
 
@@ -360,16 +595,52 @@ function isLShape(hand) {
   return indexOut && othersCurled && thumbOut && angle > 45;
 }
 
+function activeGoal() {
+  return journeyState?.started ? journeyState.goal : practiceTasks?.[practiceStep - 1];
+}
+
+let highlightedTarget;
+
+function highlightTaskTarget() {
+  if (highlightedTarget) placeEl(highlightedTarget)?.classList.remove('task-target');
+  highlightedTarget = activeGoal()?.target;
+  if (highlightedTarget) placeEl(highlightedTarget)?.classList.add('task-target');
+}
+
+function targetInView(id, centered) {
+  const place = places.get(id);
+  if (!place) return false;
+  const { width, height } = viewport.getBoundingClientRect();
+  const x = view.x + (place.x + (place.w || 0) / 2) * view.scale;
+  const y = view.y + (place.y + (place.h || 0) / 2) * view.scale;
+  const margin = centered ? .2 : 0;
+  return x >= width * margin && x <= width * (1 - margin) && y >= height * margin && y <= height * (1 - margin);
+}
+
 function endPan() {
-  if (s.panFrom && s.panDistance > 20) sendLog('pan', `moved ${Math.round(s.panDistance)} px`);
+  const { panStart, panDistance } = s;
   s.panFrom = null;
+  s.panStart = null;
   s.panDistance = 0;
+  if (panStart && panDistance > 20) {
+    applyMapAction('pan', `moved ${Math.round(panDistance)} px`, undefined, undefined, panStart);
+  }
 }
 function endZoom() {
-  if (s.zoomFrom !== null && Math.abs(view.scale - s.zoomStartScale) > 0.01) {
-    sendLog(view.scale > s.zoomStartScale ? 'zoom in' : 'zoom out', `${s.zoomStartScale.toFixed(2)}x to ${view.scale.toFixed(2)}x`);
-  }
+  const start = s.zoomStart;
   s.zoomFrom = null;
+  s.zoomStart = null;
+  if (start && Math.abs(view.scale - start.scale) > 0.01) {
+    applyMapAction(view.scale > start.scale ? 'zoom in' : 'zoom out',
+      `${start.scale.toFixed(2)}x to ${view.scale.toFixed(2)}x`, undefined, undefined, start);
+  }
+}
+
+function cancelMapMotion() {
+  const start = drag?.start || wheelStart || s.panStart || s.zoomStart;
+  if (start) restoreView(start);
+  drag = wheelStart = s.panStart = s.zoomStart = null;
+  clearTimeout(wheelTimer);
 }
 
 function resetGestureState() {
@@ -379,4 +650,97 @@ function resetGestureState() {
   setHover(null);
 }
 
-drawMap();
+let currentScenario;
+let currentJourney;
+
+function showOpeningTask() {
+  if (!journeyState || !currentJourney) return;
+  const { started, step, total } = journeyState;
+  const task = started && currentJourney.steps[step - 1];
+  $('study-scenario').textContent = task ? `${currentJourney.title}\n\nTask ${step} of ${total}\n${task}` : currentJourney.title;
+}
+
+function showScenario(scenario, guidance, previewTasks) {
+  if (currentScenario === scenario) return;
+  currentScenario = scenario;
+  completionPending = false;
+  const journey = currentJourney = parseJourney(scenario);
+  journeyState ??= guidance;
+  practiceTasks = previewTasks;
+  practiceStep = 1;
+  $('study-scenario').textContent = scenario;
+  showOpeningTask();
+  $('scenario-text').textContent = journeyState ? '' : scenario;
+  $('study-scenario').hidden = $('scenario-button').hidden = false;
+  const openAll = () => {
+    $('scenario-dialog').showModal();
+    sendLog('scenario reviewed', '', 'study');
+  };
+  $('scenario-button').textContent = journey ? 'Journey' : 'Scenario';
+  $('scenario-button').onclick = journey ? () => { $('journey-panel').hidden = !$('journey-panel').hidden; } : openAll;
+  $('journey-all').onclick = openAll;
+  $('journey-all').hidden = Boolean(journeyState || previewTasks);
+  $('journey-panel').hidden = !journey;
+  if (!journey) return;
+  renderJourney = showJourneyPanel(journey, {
+    canAdvance: () => gesturesOn && !experimentEnded && $('error-screen').hidden,
+    log: (event, detail) => sendLog(event, detail, 'study'),
+    storageKey: !journeyState && studyId && 'campus-journey:' + studyId,
+    automatic: Boolean(previewTasks || journeyState?.automatic),
+    waiting: Boolean(journeyState),
+    progress: journeyState && !journeyState.automatic && ((direction, step) => experiment.progress(direction, step)),
+    onComplete() { completionPending = true; showCompletion(); },
+  });
+  if (journeyState) renderJourney(journeyState);
+  highlightTaskTarget();
+}
+
+async function previewJourney() {
+  const journeys = await loadJourneys();
+  const picker = $('preview-journey');
+  picker.replaceChildren(...journeys.map(({ title, id }) => new Option(title, id)));
+  picker.value = journeys.some(({ id }) => id === previewId) ? previewId : journeys[0].id;
+  picker.onchange = () => {
+    const journey = journeys.find(({ id }) => id === picker.value);
+    const url = new URL(location.href);
+    url.searchParams.set('journey', journey.id);
+    history.replaceState(null, '', url);
+    closeInfo();
+    resetView();
+    showScenario(formatJourney(journey), null, journey.tasks);
+  };
+  const initial = journeys.find(({ id }) => id === picker.value);
+  showScenario(formatJourney(initial), null, initial.tasks);
+  picker.hidden = false;
+  $('start-screen').hidden = true;
+  $('status').textContent = 'Mouse preview';
+  $('legend').textContent = 'Drag to pan, scroll to zoom, and click a place to inspect it. Tasks advance as you complete them.';
+  for (const [id, factor] of [['preview-zoom-out', 1 / 1.35], ['preview-zoom-in', 1.35]]) {
+    $(id).hidden = false;
+    $(id).onclick = () => {
+      const rect = viewport.getBoundingClientRect();
+      const previous = view.scale;
+      zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (view.scale !== previous) sendLog(factor > 1 ? 'zoom in' : 'zoom out');
+    };
+  }
+}
+
+if (studyId) {
+  $('start-btn').disabled = true;
+  experiment = connectExperiment(studyId, {
+    onScenario(scenario, guidance) {
+      showScenario(scenario, guidance);
+      if (!startingCamera && !experimentEnded && !video.srcObject) $('start-btn').disabled = false;
+    },
+    onState: updateExperiment,
+    onUnavailable(message) {
+      if ($('start-screen').hidden) return;
+      $('start-error').textContent = message;
+    },
+  });
+}
+
+drawMap().then(() => { if (previewId) return previewJourney(); }).catch(() => {
+  $('start-error').textContent = 'Could not load the campus map. Reload this page to try again.';
+});

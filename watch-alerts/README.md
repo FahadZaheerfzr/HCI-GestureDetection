@@ -40,6 +40,31 @@ Watch Alerts connects automatically when opened with the server configuration. A
 
 Without the configuration file, Home shows **Server setup required**. The local test alert is available from Settings.
 
+## Host the campus app and watch on Vercel
+
+Deploy `campus-gesture-map-control` as the root of a Vercel Node.js project with Fluid compute enabled. One deployment serves the public campus map, the researcher pages, and the watch relay.
+
+Generate two different random tokens, one for the watch and one for the campus backend. Run the following twice and keep the output private:
+
+```sh
+node -e 'const {randomBytes,createHash}=require("node:crypto"); const token=randomBytes(32).toString("base64url"); console.log(token); console.log(createHash("sha256").update(token).digest("hex"))'
+```
+
+Set these Vercel environment variables before deploying:
+
+| Variable | Value |
+| --- | --- |
+| `WATCH_TOKEN_SHA256` | Hex digest of the watch token |
+| `WATCH_PUBLISH_TOKEN_SHA256` | Hex digest of the campus publisher token |
+| `WATCH_PUBLISH_TOKEN` | Raw publisher token used by the campus backend |
+| `WATCH_NOTIFY_URL` | HTTPS endpoint on this deployment, `https://<production-host>/api/watch` |
+| `WATCH_REDIS_URL` | TLS Redis connection URL (`rediss://...`) for shared state. An integration-provided `REDIS_URL` also works. |
+| `CAMPUS_OPERATOR_PASSWORD` | Server secret used to create the private researcher link and browser sessions |
+
+Provision the watch with `wss://<production-host>/api/watch` and the raw **watch token** in its private `watch-server.json` using the ADB command above. Substitute the hosted URL and your private token source for the demo values.
+
+Open the [private researcher link](../campus-gesture-map-control/README.md#host-on-vercel) and trigger **Smartwatch notification**. The relay forwards the error message and reports the watch’s acknowledgment. Alerts expire after five seconds.
+
 ## Connect to another alert server
 
 Provision the server's WebSocket URL and bearer token in the same private configuration file. Use `wss://` for a hosted server and `ws://` for trusted private IPv4 addresses. The watch sends the token in the `Authorization` header when it connects.
