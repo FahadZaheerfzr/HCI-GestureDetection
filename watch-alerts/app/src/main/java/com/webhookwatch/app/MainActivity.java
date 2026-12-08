@@ -3,13 +3,11 @@ package com.webhookwatch.app;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.NotificationManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.text.LineBreaker;
@@ -18,10 +16,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.PowerManager;
-import android.os.SystemClock;
 import android.provider.Settings;
 import android.text.Layout;
 import android.view.Gravity;
@@ -40,14 +35,8 @@ import android.widget.Toast;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.WriterException;
-import com.google.zxing.qrcode.QRCodeWriter;
-
-import java.io.IOException;
 import java.text.DateFormat;
 import java.util.Date;
-import java.util.Objects;
 import java.util.function.Consumer;
 
 import static com.webhookwatch.app.WatchPreferences.*;
@@ -68,11 +57,10 @@ public final class MainActivity extends Activity {
     private static final int ALERT_BOTTOM = 0xFFFFD5C2;
     private static final int REQUEST_NOTIFICATIONS = 1;
 
-    private enum Page { HOME, CONNECT, SETTINGS, ALERT }
+    private enum Page { HOME, SETTINGS, ALERT }
     private enum Action { START, TEST }
 
     private SharedPreferences preferences;
-    private DevicePairing pairing;
     private boolean serverConfigured;
     private boolean serverPaused;
     private boolean serverPermissionRequested;
@@ -82,33 +70,21 @@ public final class MainActivity extends Activity {
     private Action pendingAction;
     private boolean starting;
     private boolean stopping;
-    private boolean waitingForCode;
     private boolean backRegistered;
     private OnBackInvokedCallback backCallback;
-    private NotificationServer.Alert openAlert;
+    private Alert openAlert;
     private Page alertReturnPage = Page.HOME;
 
     private Button homeAction;
-    private Button deviceButton;
     private TextView status;
     private TextView latestTitle;
     private TextView latestMessage;
     private TextView latestTime;
-    private TextView connectionStatus;
-    private ImageView pairingQr;
-    private String pairingQrUrl;
-    private TextView pairingCode;
-    private TextView pairingAddress;
-    private Button pairingAction;
-    private TextView replacementNote;
-    private Button disconnect;
     private Button notificationSettings;
     private TextView testResult;
     private Boolean testPosted;
 
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable codeExpired = this::refreshConnection;
-    private final Consumer<NotificationServer.Alert> alertObserver = alert -> {
+    private final Consumer<Alert> alertObserver = alert -> {
         if (getSystemService(PowerManager.class).isInteractive()) {
             showAlert(alert);
         }
@@ -124,8 +100,6 @@ public final class MainActivity extends Activity {
             (prefs, key) -> {
                 if (page == Page.HOME && LAST_TIME.equals(key)) {
                     refreshLatest();
-                } else if (CREDENTIAL.equals(key)) {
-                    refreshConnection();
                 }
             };
 
@@ -133,7 +107,6 @@ public final class MainActivity extends Activity {
     public void onCreate(Bundle saved) {
         super.onCreate(saved);
         preferences = WatchPreferences.open(this);
-        pairing = WatchPreferences.pairing(preferences);
         serverConfigured = ServerConfig.exists(this);
         if (saved != null) {
             serverPaused = saved.getBoolean("server_paused");
@@ -149,13 +122,12 @@ public final class MainActivity extends Activity {
             testPosted = saved.getBoolean("test_posted");
         }
         if (saved != null && saved.containsKey("alert_title")) {
-            openAlert = new NotificationServer.Alert(saved.getString("alert_title"), saved.getString("alert_message"));
-            alertReturnPage = Page.valueOf(saved.getString("alert_return_page"));
+            openAlert = new Alert(saved.getString("alert_title"), saved.getString("alert_message"));
+            alertReturnPage = Page.SETTINGS.name().equals(saved.getString("alert_return_page"))
+                    ? Page.SETTINGS : Page.HOME;
             show(Page.ALERT);
         } else if (saved != null && saved.getBoolean("settings")) {
             show(Page.SETTINGS);
-        } else if (saved != null && saved.getBoolean("connect")) {
-            show(Page.CONNECT);
         } else {
             open(getIntent());
         }
@@ -165,7 +137,6 @@ public final class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putBoolean("settings", page == Page.SETTINGS);
-        outState.putBoolean("connect", page == Page.CONNECT);
         outState.putBoolean("server_paused", serverPaused);
         outState.putBoolean("server_permission_requested", serverPermissionRequested);
         if (testPosted != null) {
@@ -208,8 +179,6 @@ public final class MainActivity extends Activity {
         WatchNotifications.onAlertPosted = alertObserver;
         if (page == Page.SETTINGS) {
             refreshPermission();
-        } else if (page == Page.CONNECT) {
-            refreshConnection();
         }
         startConfiguredServer();
     }
@@ -224,7 +193,6 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onStop() {
-        handler.removeCallbacks(codeExpired);
         if (ListenerService.onStateChanged == stateObserver) {
             ListenerService.onStateChanged = null;
         }
@@ -236,15 +204,16 @@ public final class MainActivity extends Activity {
         if (WatchNotifications.OPEN_ALERT.equals(intent.getAction())) {
             String title = intent.getStringExtra(WatchNotifications.ALERT_TITLE);
             String message = intent.getStringExtra(WatchNotifications.ALERT_MESSAGE);
-            if (title != null && message != null && title.length() <= 80 && message.length() <= 1000) {
-                showAlert(new NotificationServer.Alert(title, message));
+            if (title != null && message != null && title.length() <= Alert.MAX_TITLE_LENGTH
+                    && message.length() <= Alert.MAX_MESSAGE_LENGTH) {
+                showAlert(new Alert(title, message));
                 return;
             }
         }
         show(Page.HOME);
     }
 
-    private void showAlert(NotificationServer.Alert alert) {
+    private void showAlert(Alert alert) {
         if (page != Page.ALERT) {
             alertReturnPage = page;
         }
@@ -279,13 +248,6 @@ public final class MainActivity extends Activity {
     }
 
     private void show(Page next) {
-        if (serverConfigured && next == Page.CONNECT) next = Page.HOME;
-        Page previous = page == Page.ALERT ? alertReturnPage : page;
-        if (previous == Page.CONNECT && next != Page.CONNECT && next != Page.ALERT) {
-            pairing.cancel();
-            waitingForCode = false;
-            handler.removeCallbacks(codeExpired);
-        }
         page = next;
         if (Build.VERSION.SDK_INT >= 33) {
             var dispatcher = getOnBackInvokedDispatcher();
@@ -331,14 +293,13 @@ public final class MainActivity extends Activity {
 
         switch (page) {
             case HOME -> buildHome();
-            case CONNECT -> buildConnection();
             case SETTINGS -> buildSettings();
             case ALERT -> buildAlert();
         }
     }
 
     private void refreshScreenAwake() {
-        if (page == Page.ALERT || (serverConfigured && ListenerService.state.listening())) {
+        if (page == Page.ALERT || ListenerService.state.listening()) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         } else {
             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -356,30 +317,10 @@ public final class MainActivity extends Activity {
         statusLayout.topMargin = dp(4);
         content.addView(status, statusLayout);
 
-        if (serverConfigured) {
-            add(button("Settings", true, () -> show(Page.SETTINGS)), 7);
-            homeAction = button("Disconnect", false, this::stopListener);
-            styleButton(homeAction, PLUM, PEACH);
-            add(homeAction, 5);
-        } else {
-            homeAction = button("", true, () -> {
-                if (pairing.hasDevice()) {
-                    toggleListener();
-                } else {
-                    openConnection();
-                }
-            });
-            add(homeAction, 8);
-            add(button("Settings", false, () -> show(Page.SETTINGS)), 5);
-            deviceButton = button("", false, () -> {
-                if (pairing.hasDevice()) {
-                    openConnection();
-                } else {
-                    toggleListener();
-                }
-            });
-            add(deviceButton, 5);
-        }
+        add(button("Settings", true, () -> show(Page.SETTINGS)), 7);
+        homeAction = button("Disconnect", false, this::stopListener);
+        styleButton(homeAction, PLUM, PEACH);
+        add(homeAction, 5);
 
         var card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -442,53 +383,6 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void openConnection() {
-        show(Page.CONNECT);
-        if (!pairing.hasDevice()) {
-            requestPairingCode();
-        }
-    }
-
-    private void buildConnection() {
-        heading("Connect device");
-        pairingQr = new ImageView(this);
-        pairingQr.setContentDescription(getString(R.string.pairing_qr_description));
-        pairingQr.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        pairingQr.setVisibility(View.GONE);
-        pairingQrUrl = null;
-        var screen = getResources().getConfiguration();
-        int size = dp(Math.min(104, Math.min(screen.screenWidthDp, screen.screenHeightDp) / 2));
-        var qrLayout = new LinearLayout.LayoutParams(size, size);
-        qrLayout.gravity = Gravity.CENTER_HORIZONTAL;
-        qrLayout.topMargin = dp(4);
-        content.addView(pairingQr, qrLayout);
-
-        pairingCode = label("", 20, ACCENT);
-        pairingCode.setTypeface(Typeface.MONOSPACE);
-        add(pairingCode, 4);
-        connectionStatus = label("", 13, MUTED);
-        connectionStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        add(connectionStatus, 4);
-        pairingAddress = label("", 13, FOREGROUND);
-        add(pairingAddress, 7);
-        pairingAction = button("", true, this::requestPairingCode);
-        add(pairingAction, 8);
-        replacementNote = label("A new pairing replaces the current token.", 12, MUTED);
-        add(replacementNote, 4);
-        disconnect = button("Disconnect device", false, this::confirmDisconnect);
-        add(disconnect, 5);
-        add(button("Back", false, this::goHome), 14);
-        refreshConnection();
-    }
-
-    private void requestPairingCode() {
-        waitingForCode = true;
-        if (!ListenerService.state.listening()) {
-            withPermission(Action.START);
-        }
-        refreshConnection();
-    }
-
     private void buildAlert() {
         var mark = new ImageView(this);
         mark.setImageResource(R.drawable.watch_alerts_mark);
@@ -525,37 +419,12 @@ public final class MainActivity extends Activity {
     }
 
     private void refreshConnection() {
-        var state = ListenerService.state;
-        if (serverConfigured) {
-            if (page == Page.HOME) refreshServerConnection(state);
-            return;
-        }
-        boolean paired = pairing.hasDevice();
-        if (page == Page.HOME) {
-            String text = state.error();
-            if (starting) {
-                text = "Starting…";
-            } else if (stopping) {
-                text = "Stopping…";
-            } else if (text == null) {
-                text = !state.listening() ? (paired ? "Listener off" : "No device connected")
-                        : state.baseUrl() == null ? "Waiting for Wi‑Fi"
-                        : paired ? "Listening on Wi‑Fi" : "Ready to connect";
-            }
-            showStatus(text, state.baseUrl() != null, state.error() != null);
-            homeAction.setText(paired ? (state.listening() ? "Stop listening" : "Start listening") : "Connect device");
-            homeAction.setEnabled(!starting && !stopping);
-            deviceButton.setVisibility(paired || state.listening() ? View.VISIBLE : View.GONE);
-            deviceButton.setText(paired ? "Device connection" : "Stop listening");
-            deviceButton.setEnabled(!stopping);
-        } else if (page == Page.CONNECT) {
-            refreshPairing(state, paired);
-        }
-    }
+        if (page != Page.HOME) return;
 
-    private void refreshServerConnection(ListenerService.State state) {
+        var state = ListenerService.state;
         String text = switch (state.socketStatus()) {
-            case OFF -> state.error() == null ? "Disconnected" : state.error();
+            case OFF -> state.error() != null ? state.error()
+                    : serverConfigured ? "Disconnected" : "Server setup required";
             case CONNECTING -> "Connecting…";
             case CONNECTED -> "Connected";
             case RECONNECTING -> "Reconnecting…";
@@ -563,82 +432,13 @@ public final class MainActivity extends Activity {
         };
         if (starting) text = "Connecting…";
         if (stopping) text = "Disconnecting…";
-        showStatus(text, state.socketStatus() == WatchSocket.Status.CONNECTED && !stopping,
-                state.error() != null || state.socketStatus() == WatchSocket.Status.REJECTED);
-        homeAction.setVisibility(state.listening() ? View.VISIBLE : View.GONE);
-        homeAction.setEnabled(!stopping);
-    }
-
-    private void showStatus(String text, boolean connected, boolean error) {
+        boolean connected = state.socketStatus() == WatchSocket.Status.CONNECTED && !stopping;
+        boolean error = state.error() != null || state.socketStatus() == WatchSocket.Status.REJECTED;
         status.setText(text);
         status.setTextColor(error ? PEACH : connected ? ACCENT : MUTED);
         status.setBackground(round(error ? PLUM : connected ? SURFACE_EDGE : SURFACE, 20));
-    }
-
-    private void refreshPairing(ListenerService.State state, boolean paired) {
-        handler.removeCallbacks(codeExpired);
-        String url = state.baseUrl();
-        if (waitingForCode && url != null) {
-            pairing.start();
-            waitingForCode = false;
-        }
-        var challenge = url == null ? null : pairing.activeChallenge();
-        String pairingUrl = challenge == null ? null : url + NotificationServer.PAIR_PATH;
-        updatePairingQr(pairingUrl);
-
-        pairingCode.setVisibility(challenge == null ? View.GONE : View.VISIBLE);
-        pairingAddress.setVisibility(url != null && (challenge != null || paired) ? View.VISIBLE : View.GONE);
-        if (challenge != null) {
-            connectionStatus.setText("Code valid for 2 minutes");
-            pairingCode.setText(challenge.code());
-            pairingAddress.setText(getString(R.string.pairing_address, pairingUrl));
-            handler.postDelayed(codeExpired, Math.max(1, challenge.expiresAt() - SystemClock.elapsedRealtime()));
-        } else if (waitingForCode && state.listening()) {
-            connectionStatus.setText("Waiting for Wi‑Fi");
-        } else if (starting) {
-            connectionStatus.setText("Starting listener…");
-        } else {
-            connectionStatus.setText(state.error() != null ? state.error()
-                    : paired ? "Device connected" : "No active pairing code");
-        }
-
-        if (challenge == null && paired && url != null) {
-            pairingAddress.setText(getString(R.string.socket_address, "ws://" + url.substring("http://".length()) + NotificationServer.SOCKET_PATH));
-        }
-
-        pairingAction.setText(challenge != null ? "Get new code" : paired ? "Pair new device" : "Get pairing code");
-        pairingAction.setEnabled(!starting && !(waitingForCode && state.listening()));
-        replacementNote.setVisibility(paired ? View.VISIBLE : View.GONE);
-        disconnect.setVisibility(paired ? View.VISIBLE : View.GONE);
-    }
-
-    private void updatePairingQr(String pairingUrl) {
-        if (Objects.equals(pairingQrUrl, pairingUrl)) {
-            return;
-        }
-        pairingQrUrl = pairingUrl;
-        pairingQr.setImageDrawable(null);
-        pairingQr.setVisibility(View.GONE);
-        if (pairingUrl == null) {
-            return;
-        }
-
-        int size = pairingQr.getLayoutParams().width;
-        try {
-            var matrix = new QRCodeWriter().encode(pairingUrl, BarcodeFormat.QR_CODE, size, size);
-            var pixels = new int[size * size];
-            for (int y = 0; y < size; y++) {
-                for (int x = 0; x < size; x++) {
-                    pixels[y * size + x] = matrix.get(x, y) ? Color.BLACK : Color.WHITE;
-                }
-            }
-            var bitmap = Bitmap.createBitmap(pixels, size, size, Bitmap.Config.ARGB_8888);
-            bitmap.setDensity(Bitmap.DENSITY_NONE);
-            pairingQr.setImageBitmap(bitmap);
-            pairingQr.setVisibility(View.VISIBLE);
-        } catch (WriterException e) {
-            // The address stays available as text if the QR code cannot be generated.
-        }
+        homeAction.setVisibility(state.listening() ? View.VISIBLE : View.GONE);
+        homeAction.setEnabled(!stopping);
     }
 
     private void refreshPermission() {
@@ -668,17 +468,9 @@ public final class MainActivity extends Activity {
         return getSystemService(NotificationManager.class).areNotificationsEnabled();
     }
 
-    private void toggleListener() {
-        if (ListenerService.state.listening()) {
-            stopListener();
-        } else {
-            withPermission(Action.START);
-        }
-    }
-
     private void stopListener() {
         if (!ListenerService.state.listening() || stopping) return;
-        serverPaused = serverConfigured;
+        serverPaused = true;
         stopping = true;
         refreshConnection();
         if (!stopService(new Intent(this, ListenerService.class))) {
@@ -691,17 +483,16 @@ public final class MainActivity extends Activity {
         if (!serverConfigured || serverPaused || starting || stopping || pendingAction != null
                 || state.listening() || state.error() != null) return;
 
-        if (Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            if (serverPermissionRequested) return;
-            serverPermissionRequested = true;
-        }
         withPermission(Action.START);
     }
 
     private void withPermission(Action action) {
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            if (action == Action.START) {
+                if (serverPermissionRequested) return;
+                serverPermissionRequested = true;
+            }
             pendingAction = action;
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
         } else if (notificationsEnabled()) {
@@ -738,7 +529,7 @@ public final class MainActivity extends Activity {
             refreshConnection();
             startForegroundService(new Intent(this, ListenerService.class));
         } else {
-            var alert = new NotificationServer.Alert("Test alert", "This checks your watch’s alert settings.");
+            var alert = new Alert("Test alert", "This checks your watch’s alert settings.");
             if (WatchNotifications.post(this, alert, true)) {
                 testPosted = true;
                 showAlert(alert);
@@ -751,29 +542,6 @@ public final class MainActivity extends Activity {
     private void openSystemNotificationSettings() {
         startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
-    }
-
-    private void confirmDisconnect() {
-        var dialog = new AlertDialog.Builder(this).setTitle("Disconnect device?")
-                .setMessage("The current token will stop working.")
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Disconnect", (confirmation, which) -> {
-                    waitingForCode = false;
-                    new Thread(() -> {
-                        try {
-                            pairing.disconnect();
-                        } catch (IOException e) {
-                            runOnUiThread(() -> Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show());
-                        }
-                    }, "Disconnect device").start();
-                })
-                .create();
-        dialog.show();
-        for (int action : new int[]{AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE}) {
-            var button = dialog.getButton(action);
-            button.setGravity(Gravity.CENTER);
-            button.setAllCaps(false);
-        }
     }
 
     private Switch toggle(String text, String key, boolean initial) {

@@ -19,7 +19,7 @@ record ServerConfig(String url, String token) {
         return context.getFileStreamPath(FILE).isFile();
     }
 
-    static ServerConfig load(Context context) throws IOException {
+    static Request loadRequest(Context context) throws IOException {
         try (var reader = new InputStreamReader(context.openFileInput(FILE), StandardCharsets.UTF_8)) {
             var config = new Gson().fromJson(reader, ServerConfig.class);
             if (config == null || config.url == null || config.token == null
@@ -32,15 +32,11 @@ record ServerConfig(String url, String token) {
                     || !("wss".equals(address.getScheme()) || ("ws".equals(address.getScheme()) && local(host)))) {
                 throw new IllegalArgumentException();
             }
-            config.request();
-            return config;
+            return new Request.Builder().url(config.url)
+                    .header("Authorization", "Bearer " + config.token).build();
         } catch (IllegalArgumentException | JsonParseException e) {
             throw new IOException("Check the server address and token.");
         }
-    }
-
-    Request request() {
-        return new Request.Builder().url(url).header("Authorization", "Bearer " + token).build();
     }
 
     private static boolean local(String host) {

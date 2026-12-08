@@ -29,7 +29,7 @@ final class WatchNotifications {
     static final String LISTENER_CHANNEL = "listener";
 
     // A resumed activity owns this observer. Reads and writes happen on the main thread.
-    static Consumer<NotificationServer.Alert> onAlertPosted;
+    static Consumer<Alert> onAlertPosted;
 
     private static final AudioAttributes ALERT_AUDIO = new AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_NOTIFICATION)
@@ -68,7 +68,7 @@ final class WatchNotifications {
         return notification.build();
     }
 
-    static boolean post(Context context, NotificationServer.Alert alert, boolean test) {
+    static boolean post(Context context, Alert alert, boolean test) {
         var manager = context.getSystemService(NotificationManager.class);
         if (!manager.areNotificationsEnabled()) {
             return false;
