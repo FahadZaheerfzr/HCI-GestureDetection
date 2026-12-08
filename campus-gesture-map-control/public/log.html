@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Log</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f4f5f7; margin: 0; color: #222; }
+    main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.08); margin-bottom: 16px; }
+    h1 { font-size: 20px; margin: 0 0 14px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input, select { font-size: 16px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; }
+    button, a.button { font-size: 15px; padding: 9px 16px; border: 0; border-radius: 8px; cursor: pointer; background: #e2e6ea; color: #222; text-decoration: none; }
+    #start { background: #2e7d32; color: #fff; } #stop { background: #c62828; color: #fff; }
+    #state { margin-top: 12px; font-size: 15px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c62828; margin-right: 6px; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .2; } }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; }
+    th { background: #f0f2f5; }
+    tr.error td { background: #fff1f0; }
+    #print-title { display: none; }
+    @media print {
+      body { background: #fff; } main { margin: 0; max-width: none; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; padding: 0; }
+      #print-title { display: block; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card no-print">
+      <h1>Logging</h1>
+      <div class="row">
+        <input id="participant" placeholder="Participant ID, e.g. P01">
+        <button id="start">Start logging</button>
+        <button id="stop">Stop logging</button>
+      </div>
+      <div id="state"></div>
+    </div>
+
+    <div class="card">
+      <div class="row no-print">
+        <label for="sessions">Show log:</label>
+        <select id="sessions"></select>
+        <a class="button" id="excel" href="#">Download Excel</a>
+        <button id="pdf">Save as PDF</button>
+      </div>
+      <div id="print-title"></div>
+      <table>
+        <thead><tr><th>Time</th><th>Seconds</th><th>Type</th><th>Event</th><th>Detail</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let shown = null; // the session in the table
+    let currentId = null; // the session being logged
+
+    const timeOf = (iso) => new Date(iso).toLocaleTimeString('en-GB') + '.' + iso.slice(20, 23);
+    const dateOf = (iso) => (iso ? new Date(iso).toLocaleString() : '');
+
+    async function refreshList(selectId) {
+      const data = await (await fetch('/api/logs')).json();
+      currentId = data.current;
+      const list = data.sessions.slice().reverse();
+      $('sessions').innerHTML = '';
+      for (const x of list) $('sessions').append(new Option(`${x.participant} · ${dateOf(x.start)}${x.id === currentId ? ' (logging now)' : ''}`, x.id));
+      const cur = list.find((x) => x.id === currentId);
+      $('state').innerHTML = cur ? `<span class="dot"></span>Logging <b></b> since ${new Date(cur.start).toLocaleTimeString()}` : 'Not logging. Enter a participant ID and press Start.';
+      if (cur) $('state').querySelector('b').textContent = cur.participant;
+      const id = selectId || (shown && shown.id) || (list[0] && list[0].id);
+      if (id) { $('sessions').value = id; await show(id); }
+    }
+
+    async function show(id) {
+      shown = await (await fetch(`/api/logs/${id}`)).json();
+      $('excel').href = `/api/logs/${id}/excel`;
+      $('print-title').innerHTML = '<h2></h2><p></p>';
+      $('print-title').querySelector('h2').textContent = `Log: ${shown.participant}`;
+      $('print-title').querySelector('p').textContent = `Started ${dateOf(shown.start)}${shown.end ? ', stopped ' + dateOf(shown.end) : ''}. ${shown.events.length} events.`;
+      $('rows').innerHTML = '';
+      shown.events.forEach(addRow);
+    }
+
+    function addRow(e) {
+      const tr = $('rows').insertRow();
+      if (e.type === 'error') tr.className = 'error';
+      for (const v of [timeOf(e.time), e.seconds.toFixed(1), e.type, e.event, e.detail]) tr.insertCell().textContent = v;
+    }
+
+    $('start').onclick = async () => {
+      const res = await fetch('/api/logs/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ participant: $('participant').value }) });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error);
+      $('participant').value = '';
+      refreshList(data.id);
+    };
+    $('stop').onclick = async () => { await fetch('/api/logs/stop', { method: 'POST' }); refreshList(); };
+    $('sessions').onchange = () => show($('sessions').value);
+    $('pdf').onclick = () => window.print(); // choose "Save as PDF" in the print window
+
+    // Live updates while logging
+    new EventSource('/events').onmessage = (m) => {
+      const msg = JSON.parse(m.data);
+      if (msg.type === 'log_entry' && shown && msg.session === shown.id) { shown.events.push(msg.entry); addRow(msg.entry); }
+    };
+    refreshList();
+  </script>
+</body>
+</html>

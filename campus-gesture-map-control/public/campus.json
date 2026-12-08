@@ -1,0 +1,2566 @@
+{
+ "width": 4800,
+ "height": 3200,
+ "start": {
+  "x": 2440,
+  "y": 1560,
+  "scale": 0.55
+ },
+ "districts": [
+  {
+   "name": "North Academic Quarter",
+   "x": 120,
+   "y": 120,
+   "w": 1400,
+   "h": 900
+  },
+  {
+   "name": "Science Quarter",
+   "x": 1640,
+   "y": 120,
+   "w": 1600,
+   "h": 900
+  },
+  {
+   "name": "Business Park",
+   "x": 3360,
+   "y": 120,
+   "w": 1320,
+   "h": 900
+  },
+  {
+   "name": "Central Campus",
+   "x": 1640,
+   "y": 1140,
+   "w": 1600,
+   "h": 860
+  },
+  {
+   "name": "Arts & Culture",
+   "x": 120,
+   "y": 1140,
+   "w": 1400,
+   "h": 860
+  },
+  {
+   "name": "Health Sciences",
+   "x": 3360,
+   "y": 1140,
+   "w": 1320,
+   "h": 860
+  },
+  {
+   "name": "Residential Village",
+   "x": 120,
+   "y": 2120,
+   "w": 1900,
+   "h": 960
+  },
+  {
+   "name": "Sports Complex",
+   "x": 2140,
+   "y": 2120,
+   "w": 700,
+   "h": 960
+  },
+  {
+   "name": "Services & Transport",
+   "x": 3760,
+   "y": 2120,
+   "w": 920,
+   "h": 960
+  }
+ ],
+ "buildings": [
+  {
+   "id": "building-a-arts-humanities",
+   "code": "A",
+   "name": "Building A – Arts & Humanities",
+   "type": "academic",
+   "district": "North Academic Quarter",
+   "x": 881,
+   "y": 597,
+   "w": 209,
+   "h": 200,
+   "description": "The oldest building on campus, opened in 1962 and restored in 2015. It houses the departments of History, Philosophy and Literature across four floors, with 24 lecture and seminar rooms (A.01 to A.24). The ground-floor atrium is used for student exhibitions and poetry evenings.",
+   "facilities": [
+    "24 lecture and seminar rooms",
+    "Humanities reading room (level 3)",
+    "Exhibition atrium",
+    "Step-free entrance on the south side"
+   ],
+   "hours": {
+    "Mon–Fri": "07:30–21:00",
+    "Sat": "09:00–16:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-b-school-of-law",
+   "code": "B",
+   "name": "Building B – School of Law",
+   "type": "academic",
+   "district": "North Academic Quarter",
+   "x": 1160,
+   "y": 670,
+   "w": 214,
+   "h": 201,
+   "description": "Home of the School of Law. The building is designed around a full-size moot court on the ground floor, where students practise courtroom arguments in front of real judges. The law library on level 2 holds over 60,000 volumes and legal databases.",
+   "facilities": [
+    "Moot court (ground floor)",
+    "Law library (level 2)",
+    "Legal advice clinic, Tue and Thu afternoons",
+    "Lockers for law students"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–20:00",
+    "Sat": "10:00–14:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-c-education-languages",
+   "code": "C",
+   "name": "Building C – Education & Languages",
+   "type": "academic",
+   "district": "North Academic Quarter",
+   "x": 839,
+   "y": 316,
+   "w": 244,
+   "h": 206,
+   "description": "Teacher training and language teaching take place here. The language labs (C.110 to C.118) have recording booths for pronunciation practice, and the teacher training centre runs mock classrooms with observation windows.",
+   "facilities": [
+    "Language labs C.110 to C.118",
+    "Mock classrooms",
+    "Teaching resources library",
+    "Corner Café right next door"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–19:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-d-psychology",
+   "code": "D",
+   "name": "Building D – Psychology",
+   "type": "academic",
+   "district": "North Academic Quarter",
+   "x": 190,
+   "y": 732,
+   "w": 253,
+   "h": 245,
+   "description": "The Psychology department's teaching and research building. The basement contains sound-proof experiment rooms and an eye-tracking lab. Study participants should wait in the participant lounge at the east entrance.",
+   "facilities": [
+    "Experiment rooms (basement)",
+    "Eye-tracking and VR lab",
+    "Participant waiting lounge",
+    "Counselling training rooms"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–18:30",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "lecture-theatre-block",
+   "code": "LT",
+   "name": "Lecture Theatre Block",
+   "type": "academic",
+   "district": "North Academic Quarter",
+   "x": 202,
+   "y": 218,
+   "w": 185,
+   "h": 269,
+   "description": "Five large tiered lecture theatres (LT1 to LT5) seating between 150 and 450 students. All theatres have lecture recording, hearing loops and power at every seat. Exams are often held here in December and May.",
+   "facilities": [
+    "5 lecture theatres (LT1 to LT5)",
+    "Lecture recording",
+    "Hearing loops",
+    "Vending machines in the foyer"
+   ],
+   "hours": {
+    "Mon–Fri": "07:30–22:00",
+    "Sat": "08:00–18:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "philosophy-hall",
+   "code": "PH",
+   "name": "Philosophy Hall",
+   "type": "academic",
+   "district": "North Academic Quarter",
+   "x": 1264,
+   "y": 230,
+   "w": 190,
+   "h": 221,
+   "description": "A small red-brick hall with wood-panelled seminar rooms used for philosophy and ethics tutorials. The Thursday evening debate club meets in the Common Room.",
+   "facilities": [
+    "Seminar rooms",
+    "Staff offices",
+    "Common Room"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–17:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "languages-centre",
+   "code": "LC",
+   "name": "Languages Centre",
+   "type": "academic",
+   "district": "North Academic Quarter",
+   "x": 529,
+   "y": 277,
+   "w": 226,
+   "h": 250,
+   "description": "Open to all students who want to learn a language alongside their degree. Offers courses in 14 languages, a self-study lab and weekly conversation clubs with native speakers.",
+   "facilities": [
+    "Self-study language lab",
+    "Conversation clubs",
+    "Language exchange notice board"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–19:00",
+    "Sat": "10:00–13:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-e-engineering",
+   "code": "E",
+   "name": "Building E – Engineering",
+   "type": "academic",
+   "district": "Science Quarter",
+   "x": 2449,
+   "y": 732,
+   "w": 224,
+   "h": 205,
+   "description": "The main Engineering building with mechanical, electrical and civil engineering labs. The basement maker space has 3D printers, laser cutters and a robotics bay, open to any student after a safety induction.",
+   "facilities": [
+    "Engineering labs (levels 1 to 3)",
+    "Maker space with 3D printers and laser cutters",
+    "Robotics bay",
+    "Bike repair station outside"
+   ],
+   "hours": {
+    "Mon–Fri": "07:00–22:00",
+    "Sat": "08:00–18:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-f-computer-science",
+   "code": "F",
+   "name": "Building F – Computer Science",
+   "type": "academic",
+   "district": "Science Quarter",
+   "x": 2882,
+   "y": 741,
+   "w": 220,
+   "h": 216,
+   "description": "Computer Science has the longest opening hours of any department. Levels 1 and 2 hold the computer labs (F.101 to F.130); level 3 has bookable project rooms and the HCI lab, where gesture and VR research takes place.",
+   "facilities": [
+    "Computer labs F.101 to F.130",
+    "HCI and VR lab",
+    "Bookable project rooms",
+    "Byte Café at the west entrance"
+   ],
+   "hours": {
+    "Mon–Fri": "07:00–23:00",
+    "Sat": "08:00–20:00",
+    "Sun": "10:00–18:00"
+   }
+  },
+  {
+   "id": "building-g-physics-mathematics",
+   "code": "G",
+   "name": "Building G – Physics & Mathematics",
+   "type": "academic",
+   "district": "Science Quarter",
+   "x": 2150,
+   "y": 338,
+   "w": 216,
+   "h": 234,
+   "description": "Physics teaching labs on the lower floors and the Mathematics department above. The Maths Help Desk on level 2 offers free drop-in support for any student struggling with maths or statistics.",
+   "facilities": [
+    "Physics teaching labs",
+    "Maths Help Desk (level 2)",
+    "Quiet study room",
+    "Rooftop weather station"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–20:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-h-chemistry-biology",
+   "code": "H",
+   "name": "Building H – Chemistry & Biology",
+   "type": "academic",
+   "district": "Science Quarter",
+   "x": 1708,
+   "y": 250,
+   "w": 281,
+   "h": 269,
+   "description": "Wet labs for chemistry and biology. Entry to the labs requires a completed safety induction and a lab coat. The rooftop greenhouse grows plants for research and is open for tours on the first Saturday of the month.",
+   "facilities": [
+    "Chemistry and biology wet labs",
+    "Rooftop greenhouse",
+    "Microscope suite",
+    "Emergency showers on every floor"
+   ],
+   "hours": {
+    "Mon–Fri": "07:30–19:00",
+    "Sat": "09:00–13:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "observatory",
+   "code": "OBS",
+   "name": "Observatory",
+   "type": "academic",
+   "district": "Science Quarter",
+   "x": 2574,
+   "y": 218,
+   "w": 240,
+   "h": 271,
+   "description": "A domed observatory with a 40 cm telescope. Public stargazing evenings take place every clear Friday; check the sign at the door, as sessions are cancelled when it is cloudy.",
+   "facilities": [
+    "40 cm telescope",
+    "Public stargazing on clear Fridays",
+    "Small planetarium room"
+   ],
+   "hours": {
+    "Mon–Fri": "18:00–23:00",
+    "Sat": "18:00–23:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "research-labs",
+   "code": "RL",
+   "name": "Research Labs",
+   "type": "academic",
+   "district": "Science Quarter",
+   "x": 2856,
+   "y": 285,
+   "w": 224,
+   "h": 215,
+   "description": "Restricted-access research labs shared by several science departments. Visitors must report to reception and be accompanied by a staff member.",
+   "facilities": [
+    "Restricted access",
+    "Visitor reception"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–18:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "engineering-workshops",
+   "code": "EW",
+   "name": "Engineering Workshops",
+   "type": "academic",
+   "district": "Science Quarter",
+   "x": 2060,
+   "y": 662,
+   "w": 260,
+   "h": 218,
+   "description": "Machine shop and electronics workshop where technicians build equipment for student projects. Students can request help with metalwork and soldering.",
+   "facilities": [
+    "Machine shop",
+    "Electronics workshop",
+    "Project request desk"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–17:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "earth-sciences",
+   "code": "ES",
+   "name": "Earth Sciences",
+   "type": "academic",
+   "district": "Science Quarter",
+   "x": 1812,
+   "y": 691,
+   "w": 241,
+   "h": 244,
+   "description": "Geology and environmental science. The ground-floor rock and mineral collection is free to visit and includes a meteorite found in 1978.",
+   "facilities": [
+    "Rock and mineral collection",
+    "Map and GIS lab",
+    "Field equipment store"
+   ],
+   "hours": {
+    "Mon–Fri": "08:30–18:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-j-business-school",
+   "code": "J",
+   "name": "Building J – Business School",
+   "type": "business",
+   "district": "Business Park",
+   "x": 4300,
+   "y": 605,
+   "w": 299,
+   "h": 221,
+   "description": "The Business School's modern glass building. It includes a trading-floor simulator with live market data and case-study rooms arranged in a horseshoe for discussion classes.",
+   "facilities": [
+    "Trading-floor simulator",
+    "Case-study rooms",
+    "Careers corner",
+    "Café bar on the ground floor"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–21:00",
+    "Sat": "09:00–15:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-k-economics",
+   "code": "K",
+   "name": "Building K – Economics",
+   "type": "business",
+   "district": "Business Park",
+   "x": 3496,
+   "y": 644,
+   "w": 308,
+   "h": 239,
+   "description": "The Economics department and its behavioural economics lab, where students take part in paid decision-making experiments.",
+   "facilities": [
+    "Behavioural lab",
+    "Economics library",
+    "Staff offices"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–19:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "conference-centre",
+   "code": "CON",
+   "name": "Conference Centre",
+   "type": "business",
+   "district": "Business Park",
+   "x": 3483,
+   "y": 295,
+   "w": 249,
+   "h": 241,
+   "description": "Event and conference halls bookable through Student Services. The largest hall seats 600 and is used for career fairs and graduation receptions.",
+   "facilities": [
+    "Main hall (600 seats)",
+    "Meeting rooms",
+    "Catering kitchen"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–22:00",
+    "Sat": "08:00–22:00",
+    "Sun": "08:00–18:00"
+   }
+  },
+  {
+   "id": "innovation-hub",
+   "code": "INN",
+   "name": "Innovation Hub",
+   "type": "business",
+   "district": "Business Park",
+   "x": 4324,
+   "y": 225,
+   "w": 286,
+   "h": 263,
+   "description": "Start-up incubator and co-working space for student and graduate entrepreneurs. Offers mentoring, small grants and free desks for six months.",
+   "facilities": [
+    "Co-working desks",
+    "Mentoring",
+    "Pitch room"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–18:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "executive-education",
+   "code": "EXE",
+   "name": "Executive Education",
+   "type": "business",
+   "district": "Business Park",
+   "x": 3944,
+   "y": 622,
+   "w": 250,
+   "h": 229,
+   "description": "Short courses and professional programmes for people already in work. Mostly used by visitors rather than students.",
+   "facilities": [
+    "Training rooms",
+    "Visitor lounge"
+   ],
+   "hours": {
+    "Mon–Fri": "08:30–17:30",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "central-library",
+   "code": "LIB",
+   "name": "Central Library",
+   "type": "service",
+   "district": "Central Campus",
+   "x": 2183,
+   "y": 1228,
+   "w": 211,
+   "h": 167,
+   "description": "The main university library with over 1.2 million books and journals across four floors. Level 1 has bookable group study rooms, level 2 is for normal study, and level 3 is a silent study floor. Printing and scanning are available on every floor, and the Library Café is at the entrance.",
+   "facilities": [
+    "Group study rooms (level 1)",
+    "Silent study floor (level 3)",
+    "Printing and scanning",
+    "Laptop loans",
+    "Library Café at the entrance"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–22:00",
+    "Sat": "10:00–18:00",
+    "Sun": "12:00–18:00"
+   }
+  },
+  {
+   "id": "administration-office",
+   "code": "ADM",
+   "name": "Administration Office",
+   "type": "service",
+   "district": "Central Campus",
+   "x": 2164,
+   "y": 1489,
+   "w": 275,
+   "h": 131,
+   "description": "The university's main administration building. The Registrar, Admissions and Finance offices are on the ground floor. Come here for student ID cards, enrolment letters and tuition fee questions. Expect queues in the first two weeks of term.",
+   "facilities": [
+    "Registrar and Admissions",
+    "Student ID cards",
+    "Tuition fees office",
+    "Ticket queue system"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–16:30",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "main-cafeteria",
+   "code": "CAF",
+   "name": "Main Cafeteria",
+   "type": "food",
+   "district": "Central Campus",
+   "x": 2840,
+   "y": 1774,
+   "w": 285,
+   "h": 125,
+   "description": "The largest place to eat on campus, with 400 seats. Serves breakfast, a hot lunch and dinner every weekday, plus a salad bar and at least one vegetarian main every day. Today's menu is shown below.",
+   "facilities": [
+    "400 seats",
+    "Hot meals and salad bar",
+    "Vegetarian option every day",
+    "Microwaves for packed lunches"
+   ],
+   "hours": {
+    "Mon–Fri": "07:30–20:00",
+    "Sat": "10:00–15:00",
+    "Sun": "Closed"
+   },
+   "menu": {
+    "Monday": {
+     "Main": "Chicken curry with rice",
+     "Vegetarian": "Chickpea and spinach curry",
+     "Soup": "Tomato basil",
+     "Dessert": "Apple crumble"
+    },
+    "Tuesday": {
+     "Main": "Beef lasagne",
+     "Vegetarian": "Vegetable lasagne",
+     "Soup": "Minestrone",
+     "Dessert": "Chocolate mousse"
+    },
+    "Wednesday": {
+     "Main": "Grilled fish and chips",
+     "Vegetarian": "Halloumi wrap",
+     "Soup": "Pumpkin",
+     "Dessert": "Fruit salad"
+    },
+    "Thursday": {
+     "Main": "Pork fried rice",
+     "Vegetarian": "Tofu stir-fry",
+     "Soup": "Miso",
+     "Dessert": "Banana bread"
+    },
+    "Friday": {
+     "Main": "Pepperoni pizza",
+     "Vegetarian": "Margherita pizza",
+     "Soup": "Leek and potato",
+     "Dessert": "Tiramisu"
+    },
+    "Saturday": {
+     "Main": "Brunch plate",
+     "Vegetarian": "Pancakes with berries",
+     "Dessert": "Yoghurt parfait"
+    },
+    "Sunday": {
+     "Note": "Closed on Sundays"
+    }
+   }
+  },
+  {
+   "id": "student-union",
+   "code": "SU",
+   "name": "Student Union",
+   "type": "service",
+   "district": "Central Campus",
+   "x": 1737,
+   "y": 1801,
+   "w": 276,
+   "h": 141,
+   "description": "Run by students for students. Home to over 150 clubs and societies, the Union bar, a games room with pool tables, and the student advice centre.",
+   "facilities": [
+    "Clubs and societies office",
+    "Union bar",
+    "Games room",
+    "Student advice centre"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–23:00",
+    "Sat": "12:00–23:00",
+    "Sun": "12:00–20:00"
+   }
+  },
+  {
+   "id": "great-hall",
+   "code": "GH",
+   "name": "Great Hall",
+   "type": "service",
+   "district": "Central Campus",
+   "x": 2969,
+   "y": 1275,
+   "w": 214,
+   "h": 163,
+   "description": "The ceremonial hall used for graduations, large exams and concerts. Its organ, installed in 1970, is played at every graduation ceremony.",
+   "facilities": [
+    "Graduation ceremonies",
+    "Exam hall",
+    "Concert organ"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–17:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "campus-bookshop",
+   "code": "BK",
+   "name": "Campus Bookshop",
+   "type": "service",
+   "district": "Central Campus",
+   "x": 2523,
+   "y": 1550,
+   "w": 280,
+   "h": 151,
+   "description": "Sells textbooks, stationery, lab coats and university merchandise. Second-hand textbooks are bought back at the end of each term.",
+   "facilities": [
+    "Textbooks and stationery",
+    "Lab coats and safety glasses",
+    "Second-hand buy-back"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–18:00",
+    "Sat": "10:00–16:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "student-services",
+   "code": "SS",
+   "name": "Student Services",
+   "type": "service",
+   "district": "Central Campus",
+   "x": 1761,
+   "y": 1567,
+   "w": 220,
+   "h": 132,
+   "description": "One place for counselling, careers advice, disability support and accommodation help. Drop-in sessions every weekday from 10:00 to 12:00; appointments in the afternoon.",
+   "facilities": [
+    "Counselling",
+    "Careers advice",
+    "Disability support",
+    "Accommodation office"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–17:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "clock-tower",
+   "code": "CT",
+   "name": "Clock Tower",
+   "type": "service",
+   "district": "Central Campus",
+   "x": 2520,
+   "y": 1727,
+   "w": 277,
+   "h": 156,
+   "description": "The campus landmark, 45 metres tall. Guided tours to the top leave on the hour and give a view over the whole campus and lake.",
+   "facilities": [
+    "Guided tours on the hour",
+    "Viewing platform"
+   ],
+   "hours": {
+    "Mon–Fri": "10:00–16:00",
+    "Sat": "10:00–16:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "visitor-centre",
+   "code": "VC",
+   "name": "Visitor Centre",
+   "type": "service",
+   "district": "Central Campus",
+   "x": 2839,
+   "y": 1472,
+   "w": 221,
+   "h": 157,
+   "description": "First stop for visitors. Staff hand out paper maps, run campus tours and keep lost property.",
+   "facilities": [
+    "Campus maps",
+    "Campus tours",
+    "Lost property"
+   ],
+   "hours": {
+    "Mon–Fri": "08:30–17:00",
+    "Sat": "10:00–14:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "building-l-design-media",
+   "code": "L",
+   "name": "Building L – Design & Media",
+   "type": "culture",
+   "district": "Arts & Culture",
+   "x": 1056,
+   "y": 1271,
+   "w": 342,
+   "h": 253,
+   "description": "Design, film and media studies. The building has two film studios with green screens, a photography darkroom and open-plan design studios where students keep their own desks.",
+   "facilities": [
+    "Film studios with green screen",
+    "Photo darkroom",
+    "Design studios",
+    "Equipment loan desk"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–22:00",
+    "Sat": "10:00–18:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "campus-theatre",
+   "code": "THE",
+   "name": "Campus Theatre",
+   "type": "culture",
+   "district": "Arts & Culture",
+   "x": 629,
+   "y": 1640,
+   "w": 294,
+   "h": 213,
+   "description": "A 350-seat theatre with student productions most weeks and touring shows each month. The box office in the foyer sells half-price tickets to students.",
+   "facilities": [
+    "350-seat theatre",
+    "Box office",
+    "Rehearsal rooms"
+   ],
+   "hours": {
+    "Mon–Fri": "12:00–23:00",
+    "Sat": "12:00–23:00",
+    "Sun": "14:00–20:00"
+   }
+  },
+  {
+   "id": "music-conservatory",
+   "code": "MUS",
+   "name": "Music Conservatory",
+   "type": "culture",
+   "district": "Arts & Culture",
+   "x": 1109,
+   "y": 1671,
+   "w": 315,
+   "h": 187,
+   "description": "Practice rooms with pianos, a recording studio and a 200-seat recital hall. Free lunchtime concerts every Wednesday at 13:00.",
+   "facilities": [
+    "Practice rooms (book online)",
+    "Recording studio",
+    "Recital hall",
+    "Free Wednesday concerts"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–22:00",
+    "Sat": "09:00–20:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "art-gallery",
+   "code": "GAL",
+   "name": "Art Gallery",
+   "type": "culture",
+   "district": "Arts & Culture",
+   "x": 282,
+   "y": 1671,
+   "w": 244,
+   "h": 212,
+   "description": "Free public gallery showing contemporary art and student degree shows. Exhibitions change every month.",
+   "facilities": [
+    "Free entry",
+    "Monthly exhibitions",
+    "Gallery shop"
+   ],
+   "hours": {
+    "Mon–Fri": "10:00–18:00",
+    "Sat": "10:00–18:00",
+    "Sun": "12:00–17:00"
+   }
+  },
+  {
+   "id": "dance-studio",
+   "code": "DAN",
+   "name": "Dance Studio",
+   "type": "culture",
+   "district": "Arts & Culture",
+   "x": 311,
+   "y": 1322,
+   "w": 249,
+   "h": 265,
+   "description": "Two studios with sprung floors and mirrors. Evening classes in contemporary, salsa and hip hop are open to all students.",
+   "facilities": [
+    "Two sprung-floor studios",
+    "Evening classes",
+    "Changing rooms"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–21:00",
+    "Sat": "10:00–16:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "medical-school",
+   "code": "MED",
+   "name": "Medical School",
+   "type": "health",
+   "district": "Health Sciences",
+   "x": 3559,
+   "y": 1594,
+   "w": 253,
+   "h": 250,
+   "description": "Teaching building for medicine. It contains the anatomy labs and a clinical skills centre with simulated hospital wards and patient mannequins.",
+   "facilities": [
+    "Anatomy labs",
+    "Clinical skills centre",
+    "Medical library"
+   ],
+   "hours": {
+    "Mon–Fri": "07:30–20:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "health-centre",
+   "code": "HC",
+   "name": "Health Centre",
+   "type": "health",
+   "district": "Health Sciences",
+   "x": 3580,
+   "y": 1294,
+   "w": 229,
+   "h": 226,
+   "description": "The student doctor's surgery. Walk-in appointments are available every morning; book afternoon appointments online. For emergencies call campus security on 5555.",
+   "facilities": [
+    "Walk-in clinic (mornings)",
+    "Nurse and GP appointments",
+    "Vaccinations",
+    "Mental health first aid"
+   ],
+   "hours": {
+    "Mon–Fri": "08:30–17:00",
+    "Sat": "09:00–12:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "pharmacy",
+   "code": "PHA",
+   "name": "Pharmacy",
+   "type": "health",
+   "district": "Health Sciences",
+   "x": 4334,
+   "y": 1687,
+   "w": 251,
+   "h": 221,
+   "description": "A public pharmacy run with the School of Pharmacy. Fills prescriptions and sells over-the-counter medicine.",
+   "facilities": [
+    "Prescriptions",
+    "Over-the-counter medicine",
+    "Health advice"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–18:00",
+    "Sat": "09:00–13:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "nursing-building",
+   "code": "NUR",
+   "name": "Nursing Building",
+   "type": "health",
+   "district": "Health Sciences",
+   "x": 4337,
+   "y": 1356,
+   "w": 290,
+   "h": 229,
+   "description": "Home of the Nursing department, with simulation wards where students practise care on mannequins and with actors.",
+   "facilities": [
+    "Simulation wards",
+    "Lecture rooms"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–19:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "dental-clinic",
+   "code": "DEN",
+   "name": "Dental Clinic",
+   "type": "health",
+   "district": "Health Sciences",
+   "x": 3849,
+   "y": 1253,
+   "w": 257,
+   "h": 203,
+   "description": "Teaching dental clinic. Students can get free check-ups and cleaning by supervised dental students; booking required.",
+   "facilities": [
+    "Free student check-ups",
+    "Booking required"
+   ],
+   "hours": {
+    "Mon–Fri": "08:30–16:30",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "oak-hall-student-dorm",
+   "code": "OAK",
+   "name": "Oak Hall (Student Dorm)",
+   "type": "housing",
+   "district": "Residential Village",
+   "x": 782,
+   "y": 2219,
+   "w": 259,
+   "h": 298,
+   "description": "First-year student dorm with 420 single rooms in flats of eight. Each flat shares a kitchen and lounge. The reception is staffed 24 hours.",
+   "facilities": [
+    "420 single rooms",
+    "Shared kitchens",
+    "24-hour reception",
+    "Bike storage"
+   ],
+   "hours": {
+    "Mon–Fri": "Reception 24h",
+    "Sat": "Reception 24h",
+    "Sun": "Reception 24h"
+   }
+  },
+  {
+   "id": "birch-hall-student-dorm",
+   "code": "BIR",
+   "name": "Birch Hall (Student Dorm)",
+   "type": "housing",
+   "district": "Residential Village",
+   "x": 681,
+   "y": 2725,
+   "w": 344,
+   "h": 282,
+   "description": "Student dorm with en-suite rooms and two quiet study rooms on the ground floor.",
+   "facilities": [
+    "En-suite rooms",
+    "Study rooms",
+    "Bike storage"
+   ],
+   "hours": {
+    "Mon–Fri": "Reception 08:00–22:00",
+    "Sat": "10:00–18:00",
+    "Sun": "10:00–18:00"
+   }
+  },
+  {
+   "id": "cedar-hall-student-dorm",
+   "code": "CED",
+   "name": "Cedar Hall (Student Dorm)",
+   "type": "housing",
+   "district": "Residential Village",
+   "x": 1107,
+   "y": 2722,
+   "w": 326,
+   "h": 256,
+   "description": "A quiet student dorm for students who prefer a calm environment. The laundry is in the basement.",
+   "facilities": [
+    "Quiet hall",
+    "Laundry (basement)"
+   ],
+   "hours": {
+    "Mon–Fri": "Reception 08:00–22:00",
+    "Sat": "10:00–18:00",
+    "Sun": "10:00–18:00"
+   }
+  },
+  {
+   "id": "maple-hall-student-dorm",
+   "code": "MAP",
+   "name": "Maple Hall (Student Dorm)",
+   "type": "housing",
+   "district": "Residential Village",
+   "x": 296,
+   "y": 2689,
+   "w": 265,
+   "h": 286,
+   "description": "The largest student dorm, with 600 rooms, a small gym, a cinema room and a large common lounge used for hall parties and events.",
+   "facilities": [
+    "600 rooms",
+    "Residents' gym",
+    "Cinema room",
+    "Common lounge"
+   ],
+   "hours": {
+    "Mon–Fri": "Reception 07:00–23:00",
+    "Sat": "09:00–21:00",
+    "Sun": "09:00–21:00"
+   }
+  },
+  {
+   "id": "graduate-village",
+   "code": "GV",
+   "name": "Graduate Village",
+   "type": "housing",
+   "district": "Residential Village",
+   "x": 1151,
+   "y": 2332,
+   "w": 295,
+   "h": 275,
+   "description": "Apartments for graduate students and students with families, with a small playground.",
+   "facilities": [
+    "One- and two-bedroom apartments",
+    "Playground"
+   ],
+   "hours": {
+    "Mon–Fri": "Reception 09:00–17:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "dining-hall-north",
+   "code": "DHN",
+   "name": "Dining Hall North",
+   "type": "food",
+   "district": "Residential Village",
+   "x": 1627,
+   "y": 2623,
+   "w": 329,
+   "h": 263,
+   "description": "All-you-can-eat dining hall for residents, also open to visitors who pay at the door. Open every day of the week, unlike the Main Cafeteria.",
+   "facilities": [
+    "All-you-can-eat",
+    "Open 7 days a week",
+    "Takeaway boxes"
+   ],
+   "hours": {
+    "Mon–Fri": "07:00–21:00",
+    "Sat": "08:00–20:00",
+    "Sun": "08:00–20:00"
+   },
+   "menu": {
+    "Monday": {
+     "Main": "Roast chicken",
+     "Vegetarian": "Mushroom risotto",
+     "Dessert": "Ice cream"
+    },
+    "Tuesday": {
+     "Main": "Fish tacos",
+     "Vegetarian": "Bean tacos",
+     "Dessert": "Brownie"
+    },
+    "Wednesday": {
+     "Main": "Spaghetti bolognese",
+     "Vegetarian": "Pasta primavera",
+     "Dessert": "Cheesecake"
+    },
+    "Thursday": {
+     "Main": "Beef stew",
+     "Vegetarian": "Lentil stew",
+     "Dessert": "Rice pudding"
+    },
+    "Friday": {
+     "Main": "Burger night",
+     "Vegetarian": "Veggie burger",
+     "Dessert": "Doughnuts"
+    },
+    "Saturday": {
+     "Main": "Fried noodles",
+     "Vegetarian": "Vegetable noodles",
+     "Dessert": "Mango sticky rice"
+    },
+    "Sunday": {
+     "Main": "Sunday roast",
+     "Vegetarian": "Nut roast",
+     "Dessert": "Sticky toffee pudding"
+    }
+   }
+  },
+  {
+   "id": "residence-office",
+   "code": "RO",
+   "name": "Residence Office",
+   "type": "service",
+   "district": "Residential Village",
+   "x": 1620,
+   "y": 2330,
+   "w": 322,
+   "h": 284,
+   "description": "Handles room keys, maintenance requests and post for all student dorms.",
+   "facilities": [
+    "Room keys",
+    "Maintenance requests",
+    "Parcel collection"
+   ],
+   "hours": {
+    "Mon–Fri": "09:00–17:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "sports-centre-gym",
+   "code": "GYM",
+   "name": "Sports Centre (Gym)",
+   "type": "sport",
+   "district": "Sports Complex",
+   "x": 2397,
+   "y": 2718,
+   "w": 160,
+   "h": 219,
+   "description": "The main campus gym with a 150-station fitness suite, free weights area, four indoor courts and over 40 fitness classes a week. Bring your student card to get in.",
+   "facilities": [
+    "Fitness suite and free weights",
+    "4 indoor courts",
+    "40+ classes a week",
+    "Changing rooms and lockers"
+   ],
+   "hours": {
+    "Mon–Fri": "06:30–22:00",
+    "Sat": "08:00–20:00",
+    "Sun": "09:00–18:00"
+   }
+  },
+  {
+   "id": "aquatics-centre-swimming-pool",
+   "code": "POOL",
+   "name": "Aquatics Centre (Swimming Pool)",
+   "type": "sport",
+   "district": "Sports Complex",
+   "x": 2621,
+   "y": 2341,
+   "w": 147,
+   "h": 236,
+   "description": "An Olympic-size 50 m swimming pool and a separate diving pool. Lane swimming in the mornings and evenings, family swimming at weekends. Swim caps are required and can be bought at reception.",
+   "facilities": [
+    "50 m pool",
+    "Diving pool",
+    "Sauna",
+    "Swim caps sold at reception"
+   ],
+   "hours": {
+    "Mon–Fri": "06:00–21:00",
+    "Sat": "09:00–18:00",
+    "Sun": "10:00–16:00"
+   }
+  },
+  {
+   "id": "indoor-arena",
+   "code": "ARE",
+   "name": "Indoor Arena",
+   "type": "sport",
+   "district": "Sports Complex",
+   "x": 2401,
+   "y": 2214,
+   "w": 161,
+   "h": 261,
+   "description": "Basketball and volleyball arena with seating for 1,500 spectators. University team matches are on Wednesday evenings.",
+   "facilities": [
+    "Basketball and volleyball",
+    "1,500 seats",
+    "Wednesday matches"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–22:00",
+    "Sat": "08:00–22:00",
+    "Sun": "10:00–18:00"
+   }
+  },
+  {
+   "id": "tennis-pavilion",
+   "code": "TEN",
+   "name": "Tennis Pavilion",
+   "type": "sport",
+   "district": "Sports Complex",
+   "x": 2599,
+   "y": 2713,
+   "w": 136,
+   "h": 237,
+   "description": "Eight outdoor tennis courts, four with floodlights. Rackets and balls can be hired at the pavilion.",
+   "facilities": [
+    "8 courts, 4 floodlit",
+    "Racket hire"
+   ],
+   "hours": {
+    "Mon–Fri": "07:00–21:00",
+    "Sat": "08:00–20:00",
+    "Sun": "08:00–20:00"
+   }
+  },
+  {
+   "id": "boathouse",
+   "code": "BH",
+   "name": "Boathouse",
+   "type": "sport",
+   "district": "Sports Complex",
+   "x": 2198,
+   "y": 2728,
+   "w": 161,
+   "h": 302,
+   "description": "Home of the rowing club, on the shore of Lake Serenity. Kayaks and paddle boards can be hired by the hour.",
+   "facilities": [
+    "Rowing club",
+    "Kayak and paddle board hire"
+   ],
+   "hours": {
+    "Mon–Fri": "07:00–19:00",
+    "Sat": "07:00–19:00",
+    "Sun": "07:00–19:00"
+   }
+  },
+  {
+   "id": "campus-security",
+   "code": "SEC",
+   "name": "Campus Security",
+   "type": "service",
+   "district": "Services & Transport",
+   "x": 3835,
+   "y": 2384,
+   "w": 187,
+   "h": 228,
+   "description": "Campus security is staffed 24 hours. Call 5555 in an emergency. They also run a free night-time walk-home service.",
+   "facilities": [
+    "Emergency line 5555",
+    "Night walk-home service",
+    "Lost and found"
+   ],
+   "hours": {
+    "Mon–Fri": "Open 24h",
+    "Sat": "Open 24h",
+    "Sun": "Open 24h"
+   }
+  },
+  {
+   "id": "facilities-depot",
+   "code": "FAC",
+   "name": "Facilities Depot",
+   "type": "service",
+   "district": "Services & Transport",
+   "x": 4404,
+   "y": 2323,
+   "w": 211,
+   "h": 285,
+   "description": "Maintenance, cleaning and deliveries for the whole campus. Not open to the public.",
+   "facilities": [
+    "Maintenance",
+    "Deliveries"
+   ],
+   "hours": {
+    "Mon–Fri": "07:00–16:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "it-services",
+   "code": "IT",
+   "name": "IT Services",
+   "type": "service",
+   "district": "Services & Transport",
+   "x": 3847,
+   "y": 2628,
+   "w": 215,
+   "h": 261,
+   "description": "Help with Wi-Fi, university accounts, passwords and laptop repairs. Laptops can be borrowed for up to one week.",
+   "facilities": [
+    "IT help desk",
+    "Laptop repairs",
+    "Laptop loans"
+   ],
+   "hours": {
+    "Mon–Fri": "08:00–20:00",
+    "Sat": "10:00–16:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "bus-interchange",
+   "code": "BUSX",
+   "name": "Bus Interchange",
+   "type": "service",
+   "district": "Services & Transport",
+   "x": 4139,
+   "y": 2728,
+   "w": 201,
+   "h": 252,
+   "description": "The main bus interchange, served by lines 1, 4, 7 and 12. Has a heated waiting room and a ticket machine.",
+   "facilities": [
+    "Lines 1, 4, 7 and 12",
+    "Heated waiting room",
+    "Ticket machine"
+   ],
+   "hours": {
+    "Mon–Fri": "05:30–00:30",
+    "Sat": "06:30–00:30",
+    "Sun": "07:30–23:30"
+   }
+  },
+  {
+   "id": "parking-structure-p4",
+   "code": "P4",
+   "name": "Parking Structure P4",
+   "type": "service",
+   "district": "Services & Transport",
+   "x": 4180,
+   "y": 2226,
+   "w": 172,
+   "h": 215,
+   "description": "Multi-storey car park. Visitor parking on levels 1 and 2, staff permits above. Electric car chargers on level 1.",
+   "facilities": [
+    "Visitor parking (levels 1 and 2)",
+    "EV chargers"
+   ],
+   "hours": {
+    "Mon–Fri": "Open 24h",
+    "Sat": "Open 24h",
+    "Sun": "Open 24h"
+   }
+  }
+ ],
+ "areas": [
+  {
+   "name": "Courtyard",
+   "kind": "green",
+   "x": 510,
+   "y": 610,
+   "w": 290,
+   "h": 350
+  },
+  {
+   "name": "Parking",
+   "kind": "parking",
+   "x": 3833,
+   "y": 220,
+   "w": 373,
+   "h": 350
+  },
+  {
+   "name": "Plaza",
+   "kind": "plaza",
+   "x": 2080,
+   "y": 1733,
+   "w": 340,
+   "h": 207
+  },
+  {
+   "name": "Plaza",
+   "kind": "plaza",
+   "x": 2460,
+   "y": 1240,
+   "w": 340,
+   "h": 207
+  },
+  {
+   "name": "Plaza",
+   "kind": "plaza",
+   "x": 1700,
+   "y": 1240,
+   "w": 340,
+   "h": 207
+  },
+  {
+   "name": "Courtyard",
+   "kind": "green",
+   "x": 620,
+   "y": 1240,
+   "w": 400,
+   "h": 330
+  },
+  {
+   "name": "Plaza",
+   "kind": "plaza",
+   "x": 3833,
+   "y": 1610,
+   "w": 373,
+   "h": 330
+  },
+  {
+   "name": "Plaza",
+   "kind": "plaza",
+   "x": 180,
+   "y": 2220,
+   "w": 415,
+   "h": 380
+  },
+  {
+   "name": "Courtyard",
+   "kind": "green",
+   "x": 2200,
+   "y": 2220,
+   "w": 167,
+   "h": 380
+  },
+  {
+   "name": "Parking",
+   "kind": "parking",
+   "x": 4380,
+   "y": 2640,
+   "w": 240,
+   "h": 380
+  },
+  {
+   "name": "Lake Serenity",
+   "kind": "water",
+   "x": 2900,
+   "y": 2700,
+   "w": 740,
+   "h": 340
+  },
+  {
+   "name": "Stadium Field",
+   "kind": "field",
+   "x": 2900,
+   "y": 2160,
+   "w": 740,
+   "h": 460
+  }
+ ],
+ "roads": [
+  {
+   "kind": "road",
+   "d": "M 60 40 L 60 3160",
+   "name": null
+  },
+  {
+   "kind": "road",
+   "d": "M 1580 40 L 1580 2060",
+   "name": "University Avenue"
+  },
+  {
+   "kind": "road",
+   "d": "M 3300 40 L 3300 2060",
+   "name": "Science Way"
+  },
+  {
+   "kind": "road",
+   "d": "M 4740 40 L 4740 3160",
+   "name": null
+  },
+  {
+   "kind": "road",
+   "d": "M 40 60 L 4760 60",
+   "name": null
+  },
+  {
+   "kind": "road",
+   "d": "M 40 1080 L 4760 1080",
+   "name": "College Road"
+  },
+  {
+   "kind": "road",
+   "d": "M 40 2060 L 4760 2060",
+   "name": "Campus Drive"
+  },
+  {
+   "kind": "road",
+   "d": "M 40 3140 L 4760 3140",
+   "name": null
+  },
+  {
+   "kind": "road",
+   "d": "M 2080 2060 L 2080 3160",
+   "name": "Village Lane"
+  },
+  {
+   "kind": "road",
+   "d": "M 3700 2060 L 3700 3160",
+   "name": null
+  },
+  {
+   "kind": "tram",
+   "d": "M 40 1080 L 4760 1080",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 2181 1779 Q 2481 1797 2775 1745",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 949 1636 Q 878 1704 1131 1929",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 517 2529 Q 845 2486 788 2071",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 3108 1947 Q 2880 1528 2629 1462",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 975 826 Q 622 945 317 790",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 2488 2021 Q 2471 2013 2488 2183",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 4689 3087 Q 4853 3083 5166 3295",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 1430 311 Q 1755 215 1802 211",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 4507 2642 Q 4321 2485 3808 2352",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 4610 1292 Q 4422 1265 4012 1422",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 501 1098 Q 673 1125 1151 1356",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 565 280 Q 796 97 981 -43",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 977 2296 Q 565 2336 461 2439",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 1079 909 Q 1330 1215 1738 1213",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 1069 1283 Q 1157 1549 1565 1425",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 1081 875 Q 1190 619 1463 704",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 515 1848 Q 283 1880 155 1949",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 4512 1551 Q 4437 1596 4616 1918",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 4279 2553 Q 4199 2574 3928 2243",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 1004 2950 Q 1240 2844 1539 3054",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 278 2988 Q -2 3220 -88 3193",
+   "name": null
+  },
+  {
+   "kind": "footpath",
+   "d": "M 2844 980 Q 2444 982 2389 1201",
+   "name": null
+  }
+ ],
+ "trees": [
+  {
+   "x": 909,
+   "y": 1003,
+   "r": 16
+  },
+  {
+   "x": 1069,
+   "y": 1006,
+   "r": 14
+  },
+  {
+   "x": 773,
+   "y": 997,
+   "r": 14
+  },
+  {
+   "x": 544,
+   "y": 999,
+   "r": 12
+  },
+  {
+   "x": 243,
+   "y": 1009,
+   "r": 16
+  },
+  {
+   "x": 1338,
+   "y": 1000,
+   "r": 13
+  },
+  {
+   "x": 970,
+   "y": 1014,
+   "r": 15
+  },
+  {
+   "x": 358,
+   "y": 1008,
+   "r": 16
+  },
+  {
+   "x": 712,
+   "y": 996,
+   "r": 10
+  },
+  {
+   "x": 1185,
+   "y": 1004,
+   "r": 14
+  },
+  {
+   "x": 599,
+   "y": 1008,
+   "r": 16
+  },
+  {
+   "x": 930,
+   "y": 1006,
+   "r": 10
+  },
+  {
+   "x": 1434,
+   "y": 1006,
+   "r": 10
+  },
+  {
+   "x": 214,
+   "y": 1001,
+   "r": 16
+  },
+  {
+   "x": 2464,
+   "y": 1003,
+   "r": 9
+  },
+  {
+   "x": 2371,
+   "y": 998,
+   "r": 15
+  },
+  {
+   "x": 2279,
+   "y": 1007,
+   "r": 16
+  },
+  {
+   "x": 2652,
+   "y": 1014,
+   "r": 10
+  },
+  {
+   "x": 3206,
+   "y": 1006,
+   "r": 10
+  },
+  {
+   "x": 2187,
+   "y": 1014,
+   "r": 9
+  },
+  {
+   "x": 2546,
+   "y": 1004,
+   "r": 14
+  },
+  {
+   "x": 2620,
+   "y": 1014,
+   "r": 12
+  },
+  {
+   "x": 2620,
+   "y": 1012,
+   "r": 13
+  },
+  {
+   "x": 3160,
+   "y": 1003,
+   "r": 16
+  },
+  {
+   "x": 1844,
+   "y": 998,
+   "r": 16
+  },
+  {
+   "x": 2409,
+   "y": 1009,
+   "r": 11
+  },
+  {
+   "x": 1811,
+   "y": 1008,
+   "r": 13
+  },
+  {
+   "x": 2406,
+   "y": 1001,
+   "r": 9
+  },
+  {
+   "x": 3832,
+   "y": 1014,
+   "r": 9
+  },
+  {
+   "x": 4397,
+   "y": 1006,
+   "r": 12
+  },
+  {
+   "x": 4270,
+   "y": 996,
+   "r": 16
+  },
+  {
+   "x": 4421,
+   "y": 1001,
+   "r": 14
+  },
+  {
+   "x": 4612,
+   "y": 1008,
+   "r": 12
+  },
+  {
+   "x": 3503,
+   "y": 1006,
+   "r": 14
+  },
+  {
+   "x": 3636,
+   "y": 1003,
+   "r": 9
+  },
+  {
+   "x": 3993,
+   "y": 1002,
+   "r": 10
+  },
+  {
+   "x": 4455,
+   "y": 1013,
+   "r": 15
+  },
+  {
+   "x": 4387,
+   "y": 1000,
+   "r": 16
+  },
+  {
+   "x": 4526,
+   "y": 1006,
+   "r": 14
+  },
+  {
+   "x": 3483,
+   "y": 996,
+   "r": 15
+  },
+  {
+   "x": 3972,
+   "y": 1000,
+   "r": 10
+  },
+  {
+   "x": 4312,
+   "y": 1012,
+   "r": 11
+  },
+  {
+   "x": 2528,
+   "y": 1979,
+   "r": 10
+  },
+  {
+   "x": 3045,
+   "y": 1994,
+   "r": 12
+  },
+  {
+   "x": 2088,
+   "y": 1980,
+   "r": 16
+  },
+  {
+   "x": 2538,
+   "y": 1980,
+   "r": 10
+  },
+  {
+   "x": 2350,
+   "y": 1983,
+   "r": 12
+  },
+  {
+   "x": 2745,
+   "y": 1986,
+   "r": 16
+  },
+  {
+   "x": 2452,
+   "y": 1990,
+   "r": 13
+  },
+  {
+   "x": 3108,
+   "y": 1977,
+   "r": 12
+  },
+  {
+   "x": 2977,
+   "y": 1992,
+   "r": 10
+  },
+  {
+   "x": 2270,
+   "y": 1989,
+   "r": 12
+  },
+  {
+   "x": 2327,
+   "y": 1991,
+   "r": 13
+  },
+  {
+   "x": 2889,
+   "y": 1977,
+   "r": 11
+  },
+  {
+   "x": 3134,
+   "y": 1982,
+   "r": 14
+  },
+  {
+   "x": 1876,
+   "y": 1977,
+   "r": 16
+  },
+  {
+   "x": 246,
+   "y": 1990,
+   "r": 11
+  },
+  {
+   "x": 503,
+   "y": 1992,
+   "r": 15
+  },
+  {
+   "x": 1302,
+   "y": 1981,
+   "r": 13
+  },
+  {
+   "x": 690,
+   "y": 1984,
+   "r": 16
+  },
+  {
+   "x": 1097,
+   "y": 1993,
+   "r": 9
+  },
+  {
+   "x": 1233,
+   "y": 1991,
+   "r": 10
+  },
+  {
+   "x": 501,
+   "y": 1995,
+   "r": 10
+  },
+  {
+   "x": 1236,
+   "y": 1993,
+   "r": 12
+  },
+  {
+   "x": 222,
+   "y": 1978,
+   "r": 16
+  },
+  {
+   "x": 146,
+   "y": 1975,
+   "r": 15
+  },
+  {
+   "x": 1409,
+   "y": 1990,
+   "r": 11
+  },
+  {
+   "x": 190,
+   "y": 1981,
+   "r": 10
+  },
+  {
+   "x": 1468,
+   "y": 1990,
+   "r": 11
+  },
+  {
+   "x": 408,
+   "y": 1989,
+   "r": 13
+  },
+  {
+   "x": 4317,
+   "y": 1992,
+   "r": 14
+  },
+  {
+   "x": 4646,
+   "y": 1978,
+   "r": 9
+  },
+  {
+   "x": 3462,
+   "y": 1980,
+   "r": 13
+  },
+  {
+   "x": 3930,
+   "y": 1994,
+   "r": 15
+  },
+  {
+   "x": 4502,
+   "y": 1982,
+   "r": 13
+  },
+  {
+   "x": 4148,
+   "y": 1981,
+   "r": 9
+  },
+  {
+   "x": 3967,
+   "y": 1992,
+   "r": 16
+  },
+  {
+   "x": 3375,
+   "y": 1988,
+   "r": 14
+  },
+  {
+   "x": 4634,
+   "y": 1984,
+   "r": 12
+  },
+  {
+   "x": 3415,
+   "y": 1977,
+   "r": 12
+  },
+  {
+   "x": 3834,
+   "y": 1995,
+   "r": 15
+  },
+  {
+   "x": 3479,
+   "y": 1989,
+   "r": 12
+  },
+  {
+   "x": 3693,
+   "y": 1979,
+   "r": 10
+  },
+  {
+   "x": 3713,
+   "y": 1993,
+   "r": 15
+  },
+  {
+   "x": 562,
+   "y": 3074,
+   "r": 11
+  },
+  {
+   "x": 1328,
+   "y": 3056,
+   "r": 15
+  },
+  {
+   "x": 1701,
+   "y": 3064,
+   "r": 9
+  },
+  {
+   "x": 1307,
+   "y": 3061,
+   "r": 16
+  },
+  {
+   "x": 626,
+   "y": 3066,
+   "r": 10
+  },
+  {
+   "x": 1537,
+   "y": 3065,
+   "r": 10
+  },
+  {
+   "x": 1369,
+   "y": 3074,
+   "r": 16
+  },
+  {
+   "x": 604,
+   "y": 3074,
+   "r": 13
+  },
+  {
+   "x": 571,
+   "y": 3060,
+   "r": 12
+  },
+  {
+   "x": 1521,
+   "y": 3055,
+   "r": 16
+  },
+  {
+   "x": 1720,
+   "y": 3073,
+   "r": 13
+  },
+  {
+   "x": 1572,
+   "y": 3063,
+   "r": 12
+  },
+  {
+   "x": 276,
+   "y": 3072,
+   "r": 13
+  },
+  {
+   "x": 1355,
+   "y": 3061,
+   "r": 11
+  },
+  {
+   "x": 2201,
+   "y": 3073,
+   "r": 13
+  },
+  {
+   "x": 2798,
+   "y": 3072,
+   "r": 13
+  },
+  {
+   "x": 2753,
+   "y": 3061,
+   "r": 12
+  },
+  {
+   "x": 2489,
+   "y": 3057,
+   "r": 15
+  },
+  {
+   "x": 2167,
+   "y": 3075,
+   "r": 16
+  },
+  {
+   "x": 2613,
+   "y": 3067,
+   "r": 11
+  },
+  {
+   "x": 2433,
+   "y": 3067,
+   "r": 10
+  },
+  {
+   "x": 2721,
+   "y": 3075,
+   "r": 14
+  },
+  {
+   "x": 2721,
+   "y": 3073,
+   "r": 12
+  },
+  {
+   "x": 2635,
+   "y": 3057,
+   "r": 13
+  },
+  {
+   "x": 2322,
+   "y": 3074,
+   "r": 15
+  },
+  {
+   "x": 2829,
+   "y": 3063,
+   "r": 14
+  },
+  {
+   "x": 2779,
+   "y": 3060,
+   "r": 9
+  },
+  {
+   "x": 2341,
+   "y": 3074,
+   "r": 13
+  },
+  {
+   "x": 4143,
+   "y": 3069,
+   "r": 13
+  },
+  {
+   "x": 4435,
+   "y": 3055,
+   "r": 13
+  },
+  {
+   "x": 4136,
+   "y": 3070,
+   "r": 16
+  },
+  {
+   "x": 4272,
+   "y": 3067,
+   "r": 11
+  },
+  {
+   "x": 4349,
+   "y": 3073,
+   "r": 16
+  },
+  {
+   "x": 4265,
+   "y": 3066,
+   "r": 14
+  },
+  {
+   "x": 4667,
+   "y": 3066,
+   "r": 11
+  },
+  {
+   "x": 4263,
+   "y": 3070,
+   "r": 11
+  },
+  {
+   "x": 4078,
+   "y": 3073,
+   "r": 12
+  },
+  {
+   "x": 4101,
+   "y": 3059,
+   "r": 12
+  },
+  {
+   "x": 4569,
+   "y": 3060,
+   "r": 15
+  },
+  {
+   "x": 4115,
+   "y": 3060,
+   "r": 12
+  },
+  {
+   "x": 4109,
+   "y": 3068,
+   "r": 9
+  },
+  {
+   "x": 4218,
+   "y": 3064,
+   "r": 14
+  }
+ ],
+ "labels": [
+  {
+   "text": "North Academic Quarter",
+   "x": 820.0,
+   "y": 154
+  },
+  {
+   "text": "Science Quarter",
+   "x": 2440.0,
+   "y": 154
+  },
+  {
+   "text": "Business Park",
+   "x": 4020.0,
+   "y": 154
+  },
+  {
+   "text": "Central Campus",
+   "x": 2440.0,
+   "y": 1174
+  },
+  {
+   "text": "Arts & Culture",
+   "x": 820.0,
+   "y": 1174
+  },
+  {
+   "text": "Health Sciences",
+   "x": 4020.0,
+   "y": 1174
+  },
+  {
+   "text": "Residential Village",
+   "x": 1070.0,
+   "y": 2154
+  },
+  {
+   "text": "Sports Complex",
+   "x": 2490.0,
+   "y": 2154
+  },
+  {
+   "text": "Services & Transport",
+   "x": 4220.0,
+   "y": 2154
+  }
+ ],
+ "pois": [
+  {
+   "id": "bus-stop-1-college-road",
+   "kind": "bus",
+   "icon": "🚌",
+   "name": "Bus Stop 1 – College Road",
+   "x": 700,
+   "y": 1080,
+   "description": "Bus lines 1, 4. Buses every 10 minutes on weekdays and every 20 minutes at weekends."
+  },
+  {
+   "id": "bus-stop-2-main-gate",
+   "kind": "bus",
+   "icon": "🚌",
+   "name": "Bus Stop 2 – Main Gate",
+   "x": 2440,
+   "y": 60,
+   "description": "Bus lines 1, 7, 12. Buses every 10 minutes on weekdays and every 20 minutes at weekends."
+  },
+  {
+   "id": "bus-stop-3-science-way",
+   "kind": "bus",
+   "icon": "🚌",
+   "name": "Bus Stop 3 – Science Way",
+   "x": 3300,
+   "y": 600,
+   "description": "Bus lines 4, 12. Buses every 10 minutes on weekdays and every 20 minutes at weekends."
+  },
+  {
+   "id": "bus-stop-4-university-avenue",
+   "kind": "bus",
+   "icon": "🚌",
+   "name": "Bus Stop 4 – University Avenue",
+   "x": 1580,
+   "y": 1700,
+   "description": "Bus lines 7. Buses every 10 minutes on weekdays and every 20 minutes at weekends."
+  },
+  {
+   "id": "bus-stop-5-campus-drive",
+   "kind": "bus",
+   "icon": "🚌",
+   "name": "Bus Stop 5 – Campus Drive",
+   "x": 4100,
+   "y": 2060,
+   "description": "Bus lines 1, 4, 7, 12. Buses every 10 minutes on weekdays and every 20 minutes at weekends."
+  },
+  {
+   "id": "bus-stop-6-village-lane",
+   "kind": "bus",
+   "icon": "🚌",
+   "name": "Bus Stop 6 – Village Lane",
+   "x": 1580,
+   "y": 2600,
+   "description": "Bus lines 7, 12. Buses every 10 minutes on weekdays and every 20 minutes at weekends."
+  },
+  {
+   "id": "bus-stop-7-north-road",
+   "kind": "bus",
+   "icon": "🚌",
+   "name": "Bus Stop 7 – North Road",
+   "x": 900,
+   "y": 60,
+   "description": "Bus lines 12. Buses every 10 minutes on weekdays and every 20 minutes at weekends."
+  },
+  {
+   "id": "bus-stop-8-east-road",
+   "kind": "bus",
+   "icon": "🚌",
+   "name": "Bus Stop 8 – East Road",
+   "x": 4740,
+   "y": 1500,
+   "description": "Bus lines 4. Buses every 10 minutes on weekdays and every 20 minutes at weekends."
+  },
+  {
+   "id": "tram-campus-west",
+   "kind": "tram",
+   "icon": "🚋",
+   "name": "Tram: Campus West",
+   "x": 400,
+   "y": 1080,
+   "description": "Tram line T2 to the city centre (15 minutes) every 6 minutes, 05:30–00:30."
+  },
+  {
+   "id": "tram-campus-central",
+   "kind": "tram",
+   "icon": "🚋",
+   "name": "Tram: Campus Central",
+   "x": 2440,
+   "y": 1080,
+   "description": "Tram line T2 to the city centre (15 minutes) every 6 minutes, 05:30–00:30."
+  },
+  {
+   "id": "tram-science-park",
+   "kind": "tram",
+   "icon": "🚋",
+   "name": "Tram: Science Park",
+   "x": 4200,
+   "y": 1080,
+   "description": "Tram line T2 to the city centre (15 minutes) every 6 minutes, 05:30–00:30."
+  },
+  {
+   "id": "corner-cafe-next-to-building-c",
+   "kind": "cafe",
+   "icon": "☕",
+   "name": "Corner Café (next to Building C)",
+   "x": 1123,
+   "y": 419,
+   "description": "Small café with coffee, sandwiches and pastries. Popular with language students.",
+   "hours": {
+    "Mon–Fri": "07:30–17:30",
+    "Sat": "09:00–14:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "lakeside-cafe",
+   "kind": "cafe",
+   "icon": "☕",
+   "name": "Lakeside Café",
+   "x": 3270,
+   "y": 2860,
+   "description": "Coffee, ice cream and light meals with a terrace over the lake.",
+   "hours": {
+    "Mon–Fri": "08:00–18:00",
+    "Sat": "09:00–18:00",
+    "Sun": "10:00–17:00"
+   }
+  },
+  {
+   "id": "library-cafe",
+   "kind": "cafe",
+   "icon": "☕",
+   "name": "Library Café",
+   "x": 2288,
+   "y": 1435,
+   "description": "Inside the library entrance. Lids are required on drinks taken into the library.",
+   "hours": {
+    "Mon–Fri": "08:00–20:00",
+    "Sat": "10:00–17:00",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "byte-cafe",
+   "kind": "cafe",
+   "icon": "☕",
+   "name": "Byte Café",
+   "x": 2842,
+   "y": 849,
+   "description": "Snacks, energy drinks and coffee for late-night coders.",
+   "hours": {
+    "Mon–Fri": "08:00–21:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "wellness-cafe",
+   "kind": "cafe",
+   "icon": "☕",
+   "name": "Wellness Café",
+   "x": 3685,
+   "y": 1884,
+   "description": "Smoothies, salads and healthy snacks.",
+   "hours": {
+    "Mon–Fri": "08:00–16:00",
+    "Sat": "Closed",
+    "Sun": "Closed"
+   }
+  },
+  {
+   "id": "information-point",
+   "kind": "info",
+   "icon": "ℹ️",
+   "name": "Information Point",
+   "x": 2600,
+   "y": 1140,
+   "description": "Staffed 09:00–17:00. Ask here for directions."
+  },
+  {
+   "id": "atm",
+   "kind": "atm",
+   "icon": "🏧",
+   "name": "ATM",
+   "x": 2100,
+   "y": 1500,
+   "description": "Cash machine, free withdrawals."
+  },
+  {
+   "id": "bike-share-village",
+   "kind": "bike",
+   "icon": "🚲",
+   "name": "Bike Share – Village",
+   "x": 700,
+   "y": 2060,
+   "description": "20 bike share docks."
+  },
+  {
+   "id": "bike-share-science",
+   "kind": "bike",
+   "icon": "🚲",
+   "name": "Bike Share – Science",
+   "x": 3300,
+   "y": 300,
+   "description": "15 bike share docks."
+  },
+  {
+   "id": "emergency-phone",
+   "kind": "emergency",
+   "icon": "☎️",
+   "name": "Emergency Phone",
+   "x": 1580,
+   "y": 300,
+   "description": "Direct line to campus security."
+  },
+  {
+   "id": "emergency-phone-2",
+   "kind": "emergency",
+   "icon": "☎️",
+   "name": "Emergency Phone",
+   "x": 3700,
+   "y": 2800,
+   "description": "Direct line to campus security."
+  }
+ ]
+}

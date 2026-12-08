@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Campus Map</title>
+  <link rel="stylesheet" href="map.css">
+</head>
+<body>
+  <header id="topbar">
+    <div id="title">Campus Map</div>
+    <div id="status">Camera off</div>
+  </header>
+
+  <main id="viewport"><div id="map-layer"></div></main>
+  <div id="cursor" hidden></div>
+
+  <aside id="info-card" hidden>
+    <button id="info-close" aria-label="Close">✕</button>
+    <h2 id="info-name"></h2>
+    <div id="info-sub"></div>
+    <div id="info-body"></div>
+  </aside>
+
+  <aside id="legend">
+    <strong>Gestures</strong>
+    <table>
+      <tr><td data-hand="point"></td><td><b>Point</b> with your index finger to move the cursor</td></tr>
+      <tr><td data-hand="pinch"></td><td><b>Pinch</b> thumb and index together to select a place or press a button</td></tr>
+      <tr><td data-hand="fist"></td><td><b>Fist</b>, then move your hand to pan the map</td></tr>
+      <tr><td data-hand="lshape"></td><td><b>L shape</b> (thumb and index out), move up to zoom in, down to zoom out</td></tr>
+      <tr><td data-hand="victory"></td><td><b>Victory sign</b>, hold to close the card or reset the view</td></tr>
+      <tr><td data-hand="palm"></td><td><b>Open hand</b>, hold to close an error message</td></tr>
+      <tr><td data-hand="bothhands"></td><td><b>Both hands up</b>, hold 1 s to pause or resume</td></tr>
+    </table>
+  </aside>
+
+  <!-- Camera runs hidden; nothing is shown to the participant -->
+  <video id="camera" playsinline muted></video>
+
+  <div id="start-screen" class="overlay">
+    <div class="box">
+      <h1>Campus Map</h1>
+      <p>This map follows your hand using the webcam. The camera image is not shown or saved.</p>
+      <button id="start-btn">Start</button>
+      <p id="start-error" class="error"></p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay" hidden>
+    <div class="box">
+      <h1>⏸ Paused</h1>
+      <p>Hold both hands up again to continue.</p>
+      <div class="progress"><div id="pause-progress"></div></div>
+    </div>
+  </div>
+
+  <div id="error-screen" class="overlay" hidden>
+    <div class="box error-box">
+      <div class="error-icon">⚠️</div>
+      <h2>Error</h2>
+      <p id="error-message"></p>
+      <button id="error-ok">OK</button>
+      <p class="hint">or hold 🖐️ open hand</p>
+      <div class="progress"><div id="palm-progress"></div></div>
+    </div>
+  </div>
+
+  <script src="hands.js"></script>
+  <script type="module" src="map.js"></script>
+</body>
+</html>
